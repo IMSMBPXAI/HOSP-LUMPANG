@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+# ไฟล์ว่างที่เกิดจากการรัน npx ที่โฟลเดอร์หลัก
+/package-lock.json
