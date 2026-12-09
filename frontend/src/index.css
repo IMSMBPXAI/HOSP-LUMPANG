@@ -1,77 +1,150 @@
-*{box-sizing:border-box}
-body{margin:0;background:#f6f8fb;color:#263449;font:14px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif}
-/* Layout: เมนูซ้าย + เนื้อหาขวา */
-.app{display:flex;min-height:100vh}
-.sidebar{width:212px;flex:none;position:sticky;top:0;height:100vh;background:#254b73;color:white;padding:18px 14px;display:flex;flex-direction:column;gap:24px;z-index:10}
-.brand{display:flex;gap:12px;align-items:center;padding:0 4px}
-.brand .muted{color:#c3d3e6}
-.logo{background:white;color:#254b73;border-radius:10px;width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:block;padding:9px 12px;border-radius:7px;color:#dbe6f3;text-decoration:none;font-weight:400;white-space:nowrap}
-.nav a:hover{background:rgba(255,255,255,.1);color:white}
-.nav a[aria-current="page"]{background:white;color:#254b73}
-.nav a:focus-visible{outline:2px solid white;outline-offset:2px}
-.content{flex:1;min-width:0}
-.roster-view{height:100vh}
-.roster-view .content{display:flex}
-.roster-frame{flex:1;display:block;width:100%;border:0}
-@media(max-width:860px){.app{flex-direction:column}
-.sidebar{width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px}
-.nav{flex-direction:row;margin-left:auto}
-.roster-view .content{flex:1;min-height:0}
+/*
+  NurseFlow — จุดเข้าของ Tailwind CSS v4 และ Design Tokens กลาง
+  ใช้ร่วมกันทั้งแอป React (import ใน src/main.tsx) และหน้าจัดการรายชื่อ (roster.html ผ่าน <link>)
+
+  ไม่ใช้ Preflight (ไม่ import tailwindcss/preflight.css) โดยตั้งใจ: ออกแบบเดิมพึ่งพาค่าตั้งต้นของเบราว์เซอร์กับ native form control
+  ซึ่ง Preflight จะเปลี่ยน เช่น <dialog> เสียการจัดกึ่งกลาง (margin:0), ปุ่มเลือกไฟล์ ::file-selector-button เสียหน้าตา,
+  สี placeholder เปลี่ยนเป็นโปร่งแสง, Radio/Checkbox เสียระยะ margin, ปุ่มได้ appearance:button
+  วิธีนี้เป็นวิธีที่เอกสาร Tailwind รองรับ (นำเข้าเฉพาะ theme และ utilities)
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* สแกนหาชื่อคลาสจาก roster.html (HTML + สคริปต์ที่สร้างองค์ประกอบ) และโค้ด React ไม่สแกนไฟล์ข้อมูลตัวเลขขนาดใหญ่ */
+@source "../roster.html";
+@source not "./data";
+
+@theme {
+  /* ล้างค่าตั้งต้นของ Tailwind เพื่อไม่ให้ใช้สี/ขนาด/มุมโค้งนอก Design Tokens โดยไม่ตั้งใจ */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+
+  /* ฟอนต์: ชุดเดียวกันทั้งระบบ (ห้ามเปลี่ยนเป็นฟอนต์ใหม่) */
+  --font-sans: "IBM Plex Sans Thai", "Noto Sans Thai", Tahoma, sans-serif;
+
+  /* ขนาดตัวอักษร (ไม่กำหนดความสูงบรรทัดคู่กัน: ทั้งระบบใช้ 1.55 จาก body) */
+  --text-brand: 20px; /* ชื่อ NurseFlow ใน Sidebar */
+  --text-title: 26px; /* หัวข้อหน้า และตัวเลขการ์ดสรุป */
+  --text-title-sm: 21px; /* หัวข้อหน้าบนจอแคบ (ตารางเวร) */
+  --text-heading: 18px; /* หัวข้อกรอบ */
+  --text-date: 15px; /* เลขวันในปฏิทิน */
+  --text-body: 14px; /* เนื้อหา ปุ่ม ช่องกรอก */
+  --text-table: 13px; /* ตาราง */
+  --text-small: 12px; /* ป้าย ข้อมูลรอง */
+  --text-micro: 10px; /* ชื่อวันสำคัญในปฏิทิน */
+  --text-logo: 22px; /* ไอคอนโลโก้ */
+  --text-logo-sm: 18px;
+
+  /* มุมโค้ง */
+  --radius-tag: 4px;
+  --radius-control: 7px; /* ปุ่ม เมนู ช่องเลือกของหน้าตารางเวร */
+  --radius-box: 8px; /* ปฏิทิน กล่องเวร ช่องค้นหา */
+  --radius-field: 9px; /* ช่องกรอก/ปุ่มของหน้าจัดการรายชื่อ */
+  --radius-logo: 10px;
+  --radius-panel: 12px;
+  --radius-dialog: 18px;
+  --radius-pill: 99px;
+
+  /* สีหลัก */
+  --color-white: #fff;
+  --color-page: #f6f8fb; /* พื้นหลังหน้า */
+  --color-ink: #263449; /* ตัวอักษรหลัก */
+  --color-muted: #65758a; /* ตัวอักษรรอง */
+  --color-navy: #254b73; /* สีหลักของแบรนด์ Sidebar ปุ่มหลัก */
+  --color-navy-dark: #1c3a5a; /* ปุ่มหลักตอนชี้เมาส์ */
+  --color-accent: #3563a9; /* กรอบโฟกัสคีย์บอร์ด */
+  --color-sidebar-sub: #c3d3e6; /* ข้อความรองใน Sidebar */
+  --color-sidebar-link: #dbe6f3; /* เมนูใน Sidebar */
+  /* ใช้ rgb(... / 0.1) ไม่ใช้ bg-white/10 เพราะ Tailwind แปลงเป็น color-mix ทำให้ค่า computed ต่างจาก rgba เดิม */
+  --color-sidebar-hover: rgb(255 255 255 / 0.1); /* เมนู Sidebar ตอนชี้เมาส์ */
+
+  /* พื้นผิว */
+  --color-surface-head: #f1f5f9; /* หัวตาราง/หัวคอลัมน์ปฏิทิน */
+  --color-surface-blank: #fafbfd; /* ช่องว่างนอกเดือน */
+  --color-surface-team: #f5f7fa; /* แถบชื่อทีม */
+  --color-surface-hover: #eaf2fc; /* ชี้เมาส์ */
+  --color-surface-selected: #e2edfb; /* วันที่เลือกในปฏิทิน */
+  --color-surface-focus: #edf5ff; /* คอลัมน์/แถวที่เลือก */
+  --color-surface-holiday: #fff7f6; /* วันเสาร์ อาทิตย์ วันสำคัญ */
+
+  /* ตัวอักษรเฉพาะ */
+  --color-ink-weekday: #475569; /* หัวคอลัมน์วัน */
+  --color-ink-team: #64748b; /* ชื่อทีม */
+  --color-ink-holiday: #9c404d; /* ชื่อวันสำคัญ */
+  --color-ink-holiday-day: #a04c58; /* เลขวันที่ของวันหยุดในหัวตาราง */
+  --color-danger: #9d2d3b;
+
+  /* เส้นและกรอบ */
+  --color-line: #e2e7ef; /* เส้นตาราง/ปฏิทิน */
+  --color-line-panel: #e0e6ee; /* กรอบกล่อง */
+  --color-line-control: #d8e0ea; /* กรอบปุ่ม/ช่องเลือก */
+  --color-line-field: #c9d3df; /* กรอบช่องกรอกของหน้าจัดการรายชื่อ */
+  --color-line-soft: #edf0f3; /* เส้นคั่นรายการ */
+  --color-line-shiftbox: #e4e9f0;
+  --color-line-scroll: #e1e6ee;
+  --color-line-metric-first: #c9dcf3;
+  --color-line-danger: #ddb8bc;
+  --color-focus-mouse: #9aa8b8; /* ขอบตอนคลิกด้วยเมาส์ (ไม่ใช่กรอบน้ำเงิน) */
+  --color-focus-period: #c5ced9;
+  --color-backdrop: #13263dcc; /* ฉากหลังหน้าต่างนำเข้า */
+
+  /* สีประจำเวร: เช้า บ่าย ดึก ไม่มีเวร (ใช้ตรงกันทั้งสองหน้าและ Excel) */
+  --color-shift-m: #fef0ce;
+  --color-shift-m-ink: #805715;
+  --color-shift-a: #deedf9;
+  --color-shift-a-ink: #235e91;
+  --color-shift-n: #e9e3f7;
+  --color-shift-n-ink: #62448f;
+  --color-shift-off: #e8edf1;
+  --color-shift-off-ink: #516071;
 }
-@media(max-width:560px){.brand .muted{display:none}
-.logo{width:32px;height:32px;font-size:18px}
-.nav a{padding:7px 9px;font-size:13px}
+
+/* โหมดการใช้งานล่าสุด (roster.html ตั้ง data-input บน <html>): เมาส์ → ขอบเทา, คีย์บอร์ด → กรอบน้ำเงิน */
+@custom-variant mouse (html[data-input="mouse"] &);
+
+/*
+  Breakpoint แบบ "น้อยกว่าหรือเท่ากับ" ให้ตรงกับ @media (max-width: N) เดิม
+  เหตุผล: max-[Npx] ของ Tailwind v4 สร้างเป็น @media (width < N) ซึ่งไม่รวม N พอดี
+*/
+@custom-variant lte-860 (@media (width <= 860px));
+@custom-variant lte-600 (@media (width <= 600px));
+@custom-variant lte-560 (@media (width <= 560px));
+
+/* Container Query ของกรอบรายชื่อใน roster.html (เดิม @container (max-width: N)) */
+@custom-variant cq-lte-860 (@container (width <= 860px));
+@custom-variant cq-lte-720 (@container (width <= 720px));
+
+/* Media Query ของ roster.html (เดิม @media (max-width: N)) */
+@custom-variant lte-760 (@media (width <= 760px));
+@custom-variant lte-390 (@media (width <= 390px));
+
+/*
+  ลูกศรของ <select> ในหน้าจัดการรายชื่อ (roster.html)
+  เขียนเป็น Tailwind Utility เพื่อให้ค่าพื้นหลัง/ตำแหน่งลูกศรตรงกับ CSS เดิมทุกค่า
+*/
+@utility select-chevron {
+  appearance: none;
+  padding-right: 28px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2365758a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;
 }
-main{padding:24px 24px 40px}
-h1{font-size:26px;margin:0 0 18px}
-h2{font-size:18px;font-weight:600;margin:0}
-button,select,input{font:inherit;color:inherit}
-button,select{background:#fff;border:1px solid #d8e0ea;border-radius:7px;padding:7px 12px;cursor:pointer}
-button:hover{background:#eaf2fc}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3563a9;outline-offset:2px}
-button:disabled{opacity:.4;cursor:default}
-.period-select:focus,.period-select:focus-visible{outline:none;border-color:#c5ced9}
-.panel{background:white;border:1px solid #e0e6ee;border-radius:12px;padding:18px;margin-bottom:16px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#e2e7ef;border:1px solid #e2e7ef;border-radius:8px;overflow:hidden;margin:15px 0}
-.calendar:last-child{margin-bottom:0}
-.weekday{background:#f1f5f9;text-align:center;color:#475569;font-weight:600;padding:8px 4px}
-.blank{background:#fafbfd}
-.day{min-height:84px;text-align:left;border:0;border-radius:0;padding:6px 8px;overflow:hidden;background:#fff}
-.day.hol{background:#fff7f6}
-.day.active,.day.active:hover{background:#e2edfb}
-.day:focus-visible{outline-offset:-2px}
-.datehead{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.datehead b{font-size:15px;font-weight:600}
-.holidayname{font-size:10px;color:#9c404d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.tag{display:inline-block;padding:3px 6px;border-radius:4px;font-size:12px;font-weight:400;white-space:nowrap}
-.m{background:#fef0ce;color:#805715}
-.a{background:#deedf9;color:#235e91}
-.n{background:#e9e3f7;color:#62448f}
-.o{background:#e8edf1;color:#516071}
-.muted{font-size:12px;color:#65758a}
-.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.shiftbox{border:1px solid #e4e9f0;border-radius:8px;overflow:hidden}
-.sh{padding:10px;font-weight:600}
-.slot{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #edf0f3;gap:7px}
-.team{background:#f5f7fa;color:#64748b;padding:5px 10px;font-size:12px}
-.scroll{overflow:auto;max-height:490px;border:1px solid #e1e6ee;border-radius:7px;margin-top:12px}
-table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:13px}
-th,td{border-right:1px solid #e2e7ef;border-bottom:1px solid #e2e7ef;min-width:62px;text-align:center;padding:7px}
-th{position:sticky;top:0;background:#f1f5f9;z-index:2;font-weight:600}
-.name{position:sticky;left:0;z-index:1;min-width:155px;text-align:left;background:white}
-th.name{background:#f1f5f9;z-index:3}
-.focus{background:#edf5ff}
-.search{padding:9px 12px;border:1px solid #d8e0ea;border-radius:8px;width:250px;max-width:100%}
-.note{border-left:3px solid #b58c42;padding:8px 12px;font-size:12px;color:#655634;background:#fff9ed;margin-bottom:15px}
-@media(max-width:600px){main{padding:12px}
-.panel{padding:11px}
-.day{padding:4px;min-height:72px}
-.tag{font-size:10px;padding:2px 4px}
-.holidayname{display:none}
-.details{grid-template-columns:1fr}
-h1{font-size:21px}
+
+/*
+  Base CSS ที่จำเป็นจริง (2 กฎ) เหตุผล: ใช้กับทุกองค์ประกอบ/ทุก form control อย่างเดียวกันและไม่เหมาะจะซ้ำเป็นคลาสทุกตัว
+  - box-sizing: ทุกขนาดในออกแบบคิดแบบ border-box
+  - ฟอร์ม: ปุ่ม/ช่องเลือก/ช่องกรอกสืบทอดฟอนต์และสีจากข้อความรอบข้าง (เบราว์เซอร์ตั้งต้นไม่สืบทอด)
+*/
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+    color: inherit;
+  }
 }

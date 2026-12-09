@@ -26,7 +26,8 @@ for(let m=0;m<12;m++){
     await waitFor(`[...document.querySelectorAll('h2')].some(h=>h.textContent.startsWith('${d} '))`)
     const r=await ev(`(()=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.startsWith('${d} '));const row=h.parentElement;const span=row.children[1];const s=getComputedStyle(span);const cal=[...document.querySelectorAll('.day')][${d-1}].querySelector('.holidayname').textContent;return{text:span.textContent,cal,color:s.color,size:s.fontSize,cls:span.className,pos:row.lastElementChild===span}})()`)
     const want=days[d-1].label
-    if(r.text!==want||r.text!==r.cal||/วันธรรมดา|วันหยุดปฏิทิน/.test(r.text)||!r.pos||r.cls!=='muted')bad.push(days[d-1].date+' '+JSON.stringify(r))
+    // ตรวจว่ามี hook class "muted" อยู่ (คลาส styling อื่นต่อท้ายได้) สี/ขนาด/ตำแหน่งถูกตรวจแยกด้านล่าง
+    if(r.text!==want||r.text!==r.cal||/วันธรรมดา|วันหยุดปฏิทิน/.test(r.text)||!r.pos||!r.cls.split(/\s+/).includes('muted'))bad.push(days[d-1].date+' '+JSON.stringify(r))
     if(r.text){shown++;styles.add(r.color+' '+r.size)}else blank++
   }
 }

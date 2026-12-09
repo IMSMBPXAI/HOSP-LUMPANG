@@ -18,7 +18,7 @@ NurseFlow คือเว็บแอปจัดตารางเวรพย�
 - **โปรเจกต์หลัก:** `C:\costume\NurseFlow` เท่านั้น (สาขา git `Ai`, repo บน GitHub เป็น private)
 - **ห้ามแก้หรือคัดลอกงานไปที่ `C:\NurseFlow`** (สำเนาเก่าที่แยกออกจากกัน รัน Dev Server พอร์ต 5173 อยู่) และห้ามปิด Server พอร์ต 5173
 - **Dev Server:** พอร์ต **5174** — `cd frontend` แล้ว `npx vite --port 5174 --strictPort` ห้ามปิด Server นี้ระหว่างทำงาน
-- **Stack:** React 19 + TypeScript 6 + Vite 8 + ESLint, ไลบรารีเดียวที่เพิ่ม: `write-excel-file` (Export Excel) ไม่มี Backend ไม่มีฐานข้อมูล
+- **Stack:** React 19 + TypeScript 6 + Vite 8 + ESLint + Tailwind CSS v4 (`tailwindcss`, `@tailwindcss/vite`), ไลบรารี Excel: `write-excel-file` ไม่มี Backend ไม่มีฐานข้อมูล
 - **คำสั่ง:** `npm run build` (tsc -b + vite build), `npm run lint` ในโฟลเดอร์ `frontend/`
 - **ชุดทดสอบเบราว์เซอร์:** อยู่ที่ `tests/` (รันด้วย `node tests/e2e/<ไฟล์>.mjs` ขณะเปิด Dev Server พอร์ต 5174 ไม่ใช่ npm script ยังไม่มี CI) วิธีรันและรายการข้อทดสอบอยู่ที่ `tests/README.md` **ห้ามใส่ชื่อบุคลากร รหัสผ่าน หรือ API Key ลงในโฟลเดอร์ `tests/`** ให้อ่านข้อมูลจาก `docs/` ตอนรัน และผลลัพธ์ของการรัน (JSON ภาพ โปรไฟล์ Chrome) ถูกเขียนลงโฟลเดอร์ชั่วคราวของระบบ ห้ามนำเข้า repo
 - **ข้อมูลอ้างอิงหลัก:** `docs/NurseFlow_2570_V7_13.html` (ใช้ V7.13 เท่านั้น ห้ามเรียกใช้ V7.10 อีก)
@@ -38,7 +38,7 @@ NurseFlow คือเว็บแอปจัดตารางเวรพย�
 ```
 frontend/
   index.html, src/main.tsx → src/App.tsx   (เมนูซ้าย + เนื้อหาขวา เก็บเมนูใน URL hash #schedule / #roster)
-  roster.html                              (หน้าจัดการรายชื่อ: HTML เดี่ยว CSS/JS ในไฟล์ แสดงใน iframe ของ App)
+  roster.html                              (หน้าจัดการรายชื่อ: HTML เดี่ยว Tailwind utility + JS ในไฟล์ แสดงใน iframe ของ App)
   vite.config.ts                           (plugin ฉีดข้อมูลเข้า roster.html + build 2 หน้า)
   src/components/  Sidebar, Toolbar, Calendar, DayDetail, ShiftBox, RosterTable
   src/data/        schedule.ts (ตารางเวร 365 วัน สร้างจาก V7.13), nurses.ts (บุคลากร), calendar.ts (เดือน/วัน/ปี)

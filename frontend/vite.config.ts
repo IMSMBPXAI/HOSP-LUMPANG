@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
@@ -30,7 +31,7 @@ function rosterStaff(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), rosterStaff()],
+  plugins: [react(), tailwindcss(), rosterStaff()],
   build: {
     rollupOptions: {
       input: {

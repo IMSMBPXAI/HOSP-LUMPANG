@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { shiftColor } from './ui'
 
 interface Props {
   title: string
@@ -12,16 +13,16 @@ export default function ShiftBox({ title, colorClass, members, names }: Props) {
   const hasTeams = colorClass !== 'n'
 
   return (
-    <div className="shiftbox">
-      <div className={`sh ${colorClass}`}>
-        {title} <span style={{ float: 'right' }}>{members.length} คน</span>
+    <div className="shiftbox overflow-hidden rounded-box border border-line-shiftbox">
+      <div className={`sh ${colorClass} p-2.5 font-semibold ${shiftColor[colorClass]}`}>
+        {title} <span className="float-right">{members.length} คน</span>
       </div>
-      <div style={{ maxHeight: 270, overflow: 'auto' }}>
+      <div className="max-h-[270px] overflow-auto">
         {members.map((i, j) => (
           <Fragment key={i}>
-            {hasTeams && j % 3 === 0 && <div className="team">ทีม {Math.floor(j / 3) + 1}</div>}
-            <div className="slot">
-              <span className="muted">มือ {hasTeams ? (j % 3) + 1 : j + 1}</span>
+            {hasTeams && j % 3 === 0 && <div className="team bg-surface-team px-2.5 py-[5px] text-small text-ink-team">ทีม {Math.floor(j / 3) + 1}</div>}
+            <div className="slot flex justify-between gap-[7px] border-b border-line-soft px-2.5 py-[7px]">
+              <span className="muted text-small text-muted">มือ {hasTeams ? (j % 3) + 1 : j + 1}</span>
               <span>{names[i]}</span>
             </div>
           </Fragment>

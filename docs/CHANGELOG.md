@@ -1,0 +1,44 @@
+# CHANGELOG
+
+รูปแบบ: ใหม่สุดอยู่บน ตามลำดับ Commit บนสาขา `Ai` (ไม่มีรายชื่อบุคลากรจริง)
+
+## ยังไม่ Commit (10 ธ.ค. 2569) — Tailwind CSS Migration (เสร็จใน working tree)
+
+- เพิ่ม `tailwindcss` + `@tailwindcss/vite` ^4.3.5; plugin ใน `vite.config.ts`
+- `src/index.css` เป็นจุดเข้า Tailwind + `@theme` (ไม่ใช้ Preflight) + `@custom-variant` (`mouse`, `lte-*`, `cq-lte-*`) + `@utility select-chevron` + base 2 กฎ
+- แปลงคอมโพเนนต์ React เป็น utility: App, Sidebar, Toolbar, Calendar, DayDetail, ShiftBox, RosterTable + ไฟล์ใหม่ `components/ui.ts`; `index.html` เพิ่มคลาสบน `<body>`
+- แปลง `frontend/roster.html` ทั้งไฟล์เป็น utility (Markup, JS ที่สร้าง DOM, ฟอร์ม, หน้าต่างนำเข้า) คงคลาส hook เดิม ลิงก์ `index.css`; ยังเก็บ `@font-face` ไว้
+- ลบ `src/legacy.css` (สำเนา CSS เดิมชั่วคราว)
+- เพิ่มชุดตรวจหน้าตา `tests/tools/ui-snapshot.mjs`, `ui-compare.mjs`; เทียบ 61 สถานะไม่พบความต่าง (สไตล์/ภาพ/JavaScript Error)
+- ปรับ `tests/e2e/holiday-text.mjs` ให้ตรวจด้วยคลาส hook ที่ยังคงอยู่ (ความเข้มเท่าเดิม)
+- ผ่าน `tsc`, `eslint`, `vite build`, e2e ทั้ง 5 ไฟล์ (schedule-page 26, roster-page 36, calendar 8, holiday-text 4, schedule-search 5)
+- เพิ่มเอกสารส่งต่อ: `AGENTS.md`, `docs/HANDOFF.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `CHANGELOG.md`; เขียน `PROJECT_STATUS.md` ใหม่
+- **ยังไม่ Commit/Push; รอตัดสินใจลบ `@font-face`** (HANDOFF ข้อ 3.6)
+
+## `0f33bf7` — อัปเดต PROJECT_STATUS หลัง Commit ปฏิทิน Typography เอกสาร และชุดทดสอบ
+
+## `288d1a5` — เพิ่มเอกสารโปรเจกต์และกู้คืนชุดทดสอบเบราว์เซอร์
+
+- `CLAUDE.md`, `docs/PROJECT_STATUS.md`, `tests/` (e2e 5 ไฟล์, tools 4 ไฟล์, lib, README)
+
+## `07ea758` — ปฏิทินตารางต่อเนื่อง และ Typography เดียวกัน
+
+- ปฏิทินเป็นตารางต่อเนื่อง 7 คอลัมน์ เส้นคั่นเทาอ่อน ช่องเท่ากัน เติมช่องว่างต้น/ท้ายเดือน
+- ฟอนต์ชุดเดียวกันสองหน้า line-height 1.55 ขนาด 26/18/14/13/12/10 น้ำหนัก 700/600/400
+- ชื่อวันสำคัญมุมขวาบนกล่องรายละเอียดวัน
+
+## `6bb034c` — เมนูซ้าย และหน้าจัดการรายชื่อตามเวร (Push แล้ว)
+
+- Sidebar 212px แทน Header (2 เมนู จำเมนูใน hash ใช้ iframe)
+- หน้าจัดการรายชื่อ: ผู้ปฏิบัติงาน 3 คอลัมน์ ผู้ไม่มีเวร 2 คอลัมน์ วัน/เดือน/ปี ตัวกรอง ประเภทเวร + ตำแหน่ง ฟอร์ม (radio เวร + มือ) การ์ดสรุปจากข้อมูลจริง กรอบโฟกัสเมาส์/คีย์บอร์ด หน้าต่างนำเข้าไฟล์
+- ตารางรายบุคคลเรียง ก–ฮ + ค้นหา; Excel คงลำดับเดิม
+- เอาข้อความท้ายหน้า บรรทัดสรุปวันหยุด Legend ป้าย "ข้อมูลสมมติ…" แถบตัวอย่าง ออก; ปุ่มเขียน "Excel"; เดือน/ปีขอบเทา
+- ทดลองโทนสีเขียวหัวเป็ดแล้วย้อนกลับตามคำขอ
+
+## `1c8946e` — ข้อมูลอ้างอิง V7.13 และหน้าจัดการรายชื่อ
+
+- บุคลากร 63 คน (20/27/16) ตารางเวรทดลอง 365 วัน ปี 2570 จาก V7.13; Nurse ID `nf-01…nf-63`
+- `roster.html` ใช้ข้อมูลร่วมกันผ่าน localStorage `nurseflow-staff-v1` และ Vite plugin
+- ลบไฟล์ V7.10
+
+## `b16a91f` — โครงเริ่มต้น Frontend (React + TypeScript + Vite)
