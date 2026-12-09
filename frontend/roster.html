@@ -236,6 +236,28 @@ html[data-input="mouse"] :is(input,select):focus,html[data-input="mouse"] :is(in
 .filters select{width:auto;flex:none;min-width:9.5rem}.filters input{flex:1 1 200px}
 /* ขนาดตัวอักษรเท่าหน้าตารางเวร: ตัวปกติ 14px, หัวข้อกรอบ 18px, ป้าย 12px (ไม่เปลี่ยนตัวอักษร น้ำหนัก หรือระยะบรรทัด) */
 body{font-size:14px}h2{font-size:18px}.roster-section,.duty-head,#rows .name-line{font-size:14px}#rows .tag{font-size:12px}
+/* Typography มาตรฐานเดียวกับหน้าตารางเวร
+   ฟอนต์: ชุดเดียวกับหน้าตารางเวร | ความสูงบรรทัด 1.55 | ขนาด 26 หัวข้อหน้า, 18 หัวข้อกรอบ, 14 เนื้อหา/ปุ่ม/ช่องกรอก, 13 ตาราง, 12 ป้าย
+   น้ำหนัก: 700 หัวข้อหลัก | 600 หัวข้อรอง/หัวข้อส่วน/หัวเวร/ป้ายช่องฟอร์ม/ตัวเลขสรุป | 400 รายชื่อ ตำแหน่งมือ ช่องกรอก ปุ่ม และข้อมูลทั่วไป */
+:root{font-family:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif}
+body{font-size:14px;font-weight:400;line-height:1.55}
+h1{font-size:26px;font-weight:700;line-height:1.55;letter-spacing:0}
+h2{font-size:18px;font-weight:600;line-height:1.55}
+.roster-section,.duty-head,.duty-count{font-size:14px;font-weight:600;line-height:1.55}
+.metric strong{font-size:26px;font-weight:600;line-height:1.55}
+.metric span{font-size:14px;font-weight:400;line-height:1.55}
+button,input,select,option{font-size:14px;font-weight:400;line-height:1.55}
+select{line-height:normal}
+.tag,#rows .tag{font-size:12px;font-weight:400;line-height:1.55}
+.name-line,#rows .name-line{font-size:14px;font-weight:400;line-height:1.55}
+label,.shift-field legend{font-size:14px;font-weight:600;line-height:1.55}
+label .muted{font-weight:400}
+.radio{font-weight:400}
+.roster-feedback,#import-status,#message{font-size:14px;font-weight:400;line-height:1.55}
+.import-dialog .imp-scroll :is(th,td){line-height:1.55}
+.import-dialog .imp-scroll th{font-size:13px;font-weight:600}
+.import-dialog .imp-scroll td{font-size:13px;font-weight:400}
+.imp-scroll input,.imp-scroll select{font-size:14px}
 </style>
 <main><section class="hero"><div><h1>รายชื่อทีมพยาบาล</h1></div><div class="hero-actions"><button id="open-import" type="button">นำเข้าไฟล์</button><button id="new" class="primary" type="button" aria-controls="editor" aria-expanded="false">＋ เพิ่มรายชื่อ</button></div></section>
 <section id="metrics" class="metrics" aria-label="จำนวนคนแยกตามตำแหน่ง"></section>

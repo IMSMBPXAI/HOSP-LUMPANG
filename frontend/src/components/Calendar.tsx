@@ -10,6 +10,8 @@ interface Props {
 
 export default function Calendar({ rows, selectedDay, onSelectDay }: Props) {
   const blanks = (dayOfWeek(rows[0]) + 6) % 7
+  // เติมช่องว่างท้ายเดือนให้แถวสุดท้ายครบ 7 ช่อง ตารางจะต่อเนื่องเต็มสี่เหลี่ยม
+  const trailing = (7 - ((blanks + rows.length) % 7)) % 7
 
   return (
     <div className="calendar">
@@ -17,7 +19,7 @@ export default function Calendar({ rows, selectedDay, onSelectDay }: Props) {
         <div key={w} className="weekday">{w}</div>
       ))}
       {Array.from({ length: blanks }, (_, i) => (
-        <div key={`blank-${i}`} />
+        <div key={`blank-${i}`} className="blank" />
       ))}
       {rows.map((s, i) => (
         <button
@@ -35,6 +37,9 @@ export default function Calendar({ rows, selectedDay, onSelectDay }: Props) {
             <span className="tag n">ด 5</span>
           </div>
         </button>
+      ))}
+      {Array.from({ length: trailing }, (_, i) => (
+        <div key={`end-${i}`} className="blank" />
       ))}
     </div>
   )

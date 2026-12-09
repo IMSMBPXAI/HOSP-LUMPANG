@@ -7,7 +7,7 @@ body{margin:0;background:#f6f8fb;color:#263449;font:14px/1.55 "IBM Plex Sans Tha
 .brand .muted{color:#c3d3e6}
 .logo{background:white;color:#254b73;border-radius:10px;width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}
 .nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:block;padding:9px 12px;border-radius:7px;color:#dbe6f3;text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a{display:block;padding:9px 12px;border-radius:7px;color:#dbe6f3;text-decoration:none;font-weight:400;white-space:nowrap}
 .nav a:hover{background:rgba(255,255,255,.1);color:white}
 .nav a[aria-current="page"]{background:white;color:#254b73}
 .nav a:focus-visible{outline:2px solid white;outline-offset:2px}
@@ -26,7 +26,7 @@ body{margin:0;background:#f6f8fb;color:#263449;font:14px/1.55 "IBM Plex Sans Tha
 }
 main{padding:24px 24px 40px}
 h1{font-size:26px;margin:0 0 18px}
-h2{font-size:18px;margin:0}
+h2{font-size:18px;font-weight:600;margin:0}
 button,select,input{font:inherit;color:inherit}
 button,select{background:#fff;border:1px solid #d8e0ea;border-radius:7px;padding:7px 12px;cursor:pointer}
 button:hover{background:#eaf2fc}
@@ -35,16 +35,19 @@ button:disabled{opacity:.4;cursor:default}
 .period-select:focus,.period-select:focus-visible{outline:none;border-color:#c5ced9}
 .panel{background:white;border:1px solid #e0e6ee;border-radius:12px;padding:18px;margin-bottom:16px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:15px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#e2e7ef;border:1px solid #e2e7ef;border-radius:8px;overflow:hidden;margin:15px 0}
 .calendar:last-child{margin-bottom:0}
-.weekday{text-align:center;color:#64748b;padding:5px}
-.day{min-height:77px;text-align:left;border:1px solid #e5eaf0;border-radius:7px;padding:7px;overflow:hidden}
+.weekday{background:#f1f5f9;text-align:center;color:#475569;font-weight:600;padding:8px 4px}
+.blank{background:#fafbfd}
+.day{min-height:84px;text-align:left;border:0;border-radius:0;padding:6px 8px;overflow:hidden;background:#fff}
 .day.hol{background:#fff7f6}
-.day.active{background:#edf5ff;border-color:#3563a9;box-shadow:0 0 0 1px #3563a9}
-.datehead{display:flex;justify-content:space-between;gap:4px}
+.day.active,.day.active:hover{background:#e2edfb}
+.day:focus-visible{outline-offset:-2px}
+.datehead{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.datehead b{font-size:15px;font-weight:600}
 .holidayname{font-size:10px;color:#9c404d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.tag{display:inline-block;padding:3px 6px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag{display:inline-block;padding:3px 6px;border-radius:4px;font-size:12px;font-weight:400;white-space:nowrap}
 .m{background:#fef0ce;color:#805715}
 .a{background:#deedf9;color:#235e91}
 .n{background:#e9e3f7;color:#62448f}
@@ -52,13 +55,13 @@ button:disabled{opacity:.4;cursor:default}
 .muted{font-size:12px;color:#65758a}
 .details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .shiftbox{border:1px solid #e4e9f0;border-radius:8px;overflow:hidden}
-.sh{padding:10px;font-weight:bold}
+.sh{padding:10px;font-weight:600}
 .slot{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #edf0f3;gap:7px}
 .team{background:#f5f7fa;color:#64748b;padding:5px 10px;font-size:12px}
 .scroll{overflow:auto;max-height:490px;border:1px solid #e1e6ee;border-radius:7px;margin-top:12px}
 table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:13px}
 th,td{border-right:1px solid #e2e7ef;border-bottom:1px solid #e2e7ef;min-width:62px;text-align:center;padding:7px}
-th{position:sticky;top:0;background:#f1f5f9;z-index:2}
+th{position:sticky;top:0;background:#f1f5f9;z-index:2;font-weight:600}
 .name{position:sticky;left:0;z-index:1;min-width:155px;text-align:left;background:white}
 th.name{background:#f1f5f9;z-index:3}
 .focus{background:#edf5ff}
