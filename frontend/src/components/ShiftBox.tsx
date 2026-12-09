@@ -13,11 +13,12 @@ export default function ShiftBox({ title, colorClass, members, names }: Props) {
   const hasTeams = colorClass !== 'n'
 
   return (
-    <div className="shiftbox overflow-hidden rounded-box border border-line-shiftbox">
+    <div className="shiftbox flex h-full flex-col overflow-hidden rounded-box border border-line-shiftbox">
       <div className={`sh ${colorClass} p-2.5 font-semibold ${shiftColor[colorClass]}`}>
         {title} <span className="float-right">{members.length} คน</span>
       </div>
-      <div className="max-h-[270px] overflow-auto">
+      {/* ไม่จำกัดความสูง/ไม่เลื่อนภายใน: กล่องสูงตามเนื้อหา และยืดเต็มความสูงแถว grid เพื่อให้ 3 กล่องขอบล่างตรงกัน */}
+      <div className="grow">
         {members.map((i, j) => (
           <Fragment key={i}>
             {hasTeams && j % 3 === 0 && <div className="team bg-surface-team px-2.5 py-[5px] text-small text-ink-team">ทีม {Math.floor(j / 3) + 1}</div>}
