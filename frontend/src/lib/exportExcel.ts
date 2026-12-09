@@ -1,6 +1,6 @@
 import type { Cell, Row } from 'write-excel-file/browser'
 import { months, weekdays } from '../data/calendar'
-import { names } from '../data/nurses'
+import { names } from './staff'
 import type { Mode, ScheduleDay } from '../types'
 import { dayOfWeek, shiftCode } from './shift'
 

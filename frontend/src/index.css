@@ -1,6 +1,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f6f8fb;color:#263449;font:14px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif}
 header{background:white;border-bottom:1px solid #e0e6ee;padding:14px 5%;display:flex;gap:12px;align-items:center}
+.header-link{margin-left:auto;background:#fff;border:1px solid #d8e0ea;border-radius:7px;padding:7px 12px;color:#254b73;text-decoration:none;font-weight:500;white-space:nowrap}
+.header-link:hover{background:#eaf2fc}
+.header-link:focus-visible{outline:2px solid #3563a9;outline-offset:2px}
 .logo{background:#254b73;color:white;border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:22px}
 main{max-width:1440px;margin:auto;padding:24px 24px 40px}
 h1{font-size:26px;margin:0 0 18px}
@@ -10,9 +13,11 @@ button,select{background:#fff;border:1px solid #d8e0ea;border-radius:7px;padding
 button:hover{background:#eaf2fc}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #3563a9;outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
+.period-select:focus,.period-select:focus-visible{outline:none;border-color:#c5ced9}
 .panel{background:white;border:1px solid #e0e6ee;border-radius:12px;padding:18px;margin-bottom:16px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:15px 0}
+.calendar:last-child{margin-bottom:0}
 .weekday{text-align:center;color:#64748b;padding:5px}
 .day{min-height:77px;text-align:left;border:1px solid #e5eaf0;border-radius:7px;padding:7px;overflow:hidden}
 .day.hol{background:#fff7f6}

@@ -1,9 +1,7 @@
 import { useRef, useState } from 'react'
 import Calendar from './components/Calendar'
 import DayDetail from './components/DayDetail'
-import Footnote from './components/Footnote'
 import Header from './components/Header'
-import Legend from './components/Legend'
 import RosterTable from './components/RosterTable'
 import Toolbar from './components/Toolbar'
 import { years } from './data/calendar'
@@ -50,7 +48,6 @@ export default function App() {
             onExport={() => void exportMonthToExcel(rows, month, year, mode)}
           />
           <Calendar rows={rows} selectedDay={day} onSelectDay={selectDay} />
-          <Legend />
         </section>
         <DayDetail day={day} month={month} year={year} schedule={rows[day - 1]} />
         <RosterTable
@@ -61,7 +58,6 @@ export default function App() {
           onQueryChange={setQuery}
           scrollRef={sheetRef}
         />
-        <Footnote />
       </main>
     </>
   )

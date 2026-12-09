@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 import { weekdays } from '../data/calendar'
-import { names } from '../data/nurses'
+import { names } from '../lib/staff'
 import { dayOfWeek, shiftCode } from '../lib/shift'
 import type { Mode, ScheduleDay } from '../types'
 
@@ -17,18 +17,13 @@ export default function RosterTable({ rows, selectedDay, mode, query, onQueryCha
   const q = query.trim()
   const filtered = names.map((n, i) => ({ n, i })).filter((x) => x.n.includes(q))
   const countOff = (i: number) => rows.filter((s) => shiftCode(i, s, mode)[0] === '0').length
-  // สถิติวันหยุดคิดจากทุกคน ไม่ขึ้นกับคำค้นหา
   const offs = names.map((_, i) => countOff(i))
-  const average = (offs.reduce((x, y) => x + y, 0) / 63).toFixed(1)
 
   return (
     <section className="panel">
       <div className="row">
         <div>
           <h2>ตารางเวรรายบุคคล</h2>
-          <span className="muted">
-            {`${filtered.length} รายชื่อ · หยุด ${Math.min(...offs)}–${Math.max(...offs)} วัน/คน · เฉลี่ย ${average} วัน`}
-          </span>
         </div>
         <input
           className="search"

@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { names } from '../data/nurses'
+import { names } from '../lib/staff'
 
 interface Props {
   title: string
