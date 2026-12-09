@@ -7,19 +7,21 @@ interface Props {
   month: number
   year: number
   schedule: ScheduleDay
+  names: string[]
 }
 
-export default function DayDetail({ day, month, year, schedule }: Props) {
+export default function DayDetail({ day, month, year, schedule, names }: Props) {
   return (
     <section className="panel">
       <div className="row">
         <h2>{day} {months[month]} {year}</h2>
-        <span className="muted">{schedule.h ? 'วันหยุดปฏิทิน' : 'วันธรรมดา'} {schedule.label}</span>
+        {/* ชื่อวันสำคัญจากข้อมูลเดียวกับปฏิทิน (schedule.label) ไม่มีวันสำคัญ = เว้นว่าง สีเดียวกับชื่อวันหยุดในปฏิทิน */}
+        <span className="muted" style={{ color: '#9c404d' }}>{schedule.label}</span>
       </div>
       <div className="details">
-        <ShiftBox title="เวรเช้า" colorClass="m" members={schedule.m} />
-        <ShiftBox title="เวรบ่าย" colorClass="a" members={schedule.a} />
-        <ShiftBox title="เวรดึก" colorClass="n" members={schedule.n} />
+        <ShiftBox title="เวรเช้า" colorClass="m" members={schedule.m} names={names} />
+        <ShiftBox title="เวรบ่าย" colorClass="a" members={schedule.a} names={names} />
+        <ShiftBox title="เวรดึก" colorClass="n" members={schedule.n} names={names} />
       </div>
     </section>
   )

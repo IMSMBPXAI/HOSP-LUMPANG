@@ -1,10 +1,10 @@
 import type { Ref } from 'react'
 import { weekdays } from '../data/calendar'
-import { names } from '../lib/staff'
 import { dayOfWeek, shiftCode } from '../lib/shift'
 import type { Mode, ScheduleDay } from '../types'
 
 interface Props {
+  names: string[]
   rows: ScheduleDay[]
   selectedDay: number
   mode: Mode
@@ -13,9 +13,13 @@ interface Props {
   scrollRef: Ref<HTMLDivElement>
 }
 
-export default function RosterTable({ rows, selectedDay, mode, query, onQueryChange, scrollRef }: Props) {
+export default function RosterTable({ names, rows, selectedDay, mode, query, onQueryChange, scrollRef }: Props) {
   const q = query.trim()
-  const filtered = names.map((n, i) => ({ n, i })).filter((x) => x.n.includes(q))
+  // เรียงชื่อ ก–ฮ เฉพาะลำดับแถวที่แสดง (เรียงบนสำเนา) ข้อมูลเวรของแต่ละแถวยังอ้างอิง slot (i) เดิมของคนนั้น
+  const filtered = names
+    .map((n, i) => ({ n, i }))
+    .sort((a, b) => a.n.localeCompare(b.n, 'th') || a.i - b.i)
+    .filter((x) => x.n.includes(q))
   const countOff = (i: number) => rows.filter((s) => shiftCode(i, s, mode)[0] === '0').length
   const offs = names.map((_, i) => countOff(i))
 

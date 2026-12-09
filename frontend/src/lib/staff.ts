@@ -18,10 +18,14 @@ function loadStaff(): Staff[] {
   return staffSeed
 }
 
-export const staff = loadStaff()
-
-/** ชื่อพยาบาลเรียงตาม slot ของตารางเวร (63 ช่อง) */
-export const names: string[] = Array.from({ length: slotCount }, (_, slot) => {
-  const person = staff.find((p) => p.slot === slot)
-  return person ? person.name : REMOVED_NAME
-})
+/**
+ * ชื่อพยาบาลเรียงตาม slot ของตารางเวร (63 ช่อง)
+ * อ่านใหม่ทุกครั้งที่เปิดเมนูตารางเวร เพื่อให้ตรงกับการแก้ไขในหน้าจัดการรายชื่อ
+ */
+export function readNames(): string[] {
+  const staff = loadStaff()
+  return Array.from({ length: slotCount }, (_, slot) => {
+    const person = staff.find((p) => p.slot === slot)
+    return person ? person.name : REMOVED_NAME
+  })
+}

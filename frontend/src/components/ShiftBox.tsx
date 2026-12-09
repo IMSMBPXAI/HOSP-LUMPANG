@@ -1,13 +1,13 @@
 import { Fragment } from 'react'
-import { names } from '../lib/staff'
 
 interface Props {
   title: string
   colorClass: 'm' | 'a' | 'n'
   members: number[]
+  names: string[]
 }
 
-export default function ShiftBox({ title, colorClass, members }: Props) {
+export default function ShiftBox({ title, colorClass, members, names }: Props) {
   // เวรเช้าและบ่ายแบ่งทีมละ 3 คน ส่วนเวรดึกไม่แบ่งทีม
   const hasTeams = colorClass !== 'n'
 

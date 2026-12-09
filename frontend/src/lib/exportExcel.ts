@@ -1,6 +1,5 @@
 import type { Cell, Row } from 'write-excel-file/browser'
 import { months, weekdays } from '../data/calendar'
-import { names } from './staff'
 import type { Mode, ScheduleDay } from '../types'
 import { dayOfWeek, shiftCode } from './shift'
 
@@ -17,7 +16,7 @@ const center = { ...border, align: 'center', alignVertical: 'center' } as const
 const head = { ...center, backgroundColor: '#f1f5f9', fontWeight: 'bold' } as const
 
 /** นำออกตารางเวรรายบุคคลของเดือนที่เลือก (ทุกคน ไม่ขึ้นกับคำค้นหา) */
-export async function exportMonthToExcel(rows: ScheduleDay[], month: number, year: number, mode: Mode) {
+export async function exportMonthToExcel(names: string[], rows: ScheduleDay[], month: number, year: number, mode: Mode) {
   const { default: writeXlsxFile } = await import('write-excel-file/browser')
   const columnCount = rows.length + 3
 

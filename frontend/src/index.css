@@ -1,11 +1,30 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f6f8fb;color:#263449;font:14px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif}
-header{background:white;border-bottom:1px solid #e0e6ee;padding:14px 5%;display:flex;gap:12px;align-items:center}
-.header-link{margin-left:auto;background:#fff;border:1px solid #d8e0ea;border-radius:7px;padding:7px 12px;color:#254b73;text-decoration:none;font-weight:500;white-space:nowrap}
-.header-link:hover{background:#eaf2fc}
-.header-link:focus-visible{outline:2px solid #3563a9;outline-offset:2px}
-.logo{background:#254b73;color:white;border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:22px}
-main{max-width:1440px;margin:auto;padding:24px 24px 40px}
+/* Layout: เมนูซ้าย + เนื้อหาขวา */
+.app{display:flex;min-height:100vh}
+.sidebar{width:212px;flex:none;position:sticky;top:0;height:100vh;background:#254b73;color:white;padding:18px 14px;display:flex;flex-direction:column;gap:24px;z-index:10}
+.brand{display:flex;gap:12px;align-items:center;padding:0 4px}
+.brand .muted{color:#c3d3e6}
+.logo{background:white;color:#254b73;border-radius:10px;width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:block;padding:9px 12px;border-radius:7px;color:#dbe6f3;text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.1);color:white}
+.nav a[aria-current="page"]{background:white;color:#254b73}
+.nav a:focus-visible{outline:2px solid white;outline-offset:2px}
+.content{flex:1;min-width:0}
+.roster-view{height:100vh}
+.roster-view .content{display:flex}
+.roster-frame{flex:1;display:block;width:100%;border:0}
+@media(max-width:860px){.app{flex-direction:column}
+.sidebar{width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px}
+.nav{flex-direction:row;margin-left:auto}
+.roster-view .content{flex:1;min-height:0}
+}
+@media(max-width:560px){.brand .muted{display:none}
+.logo{width:32px;height:32px;font-size:18px}
+.nav a{padding:7px 9px;font-size:13px}
+}
+main{padding:24px 24px 40px}
 h1{font-size:26px;margin:0 0 18px}
 h2{font-size:18px;margin:0}
 button,select,input{font:inherit;color:inherit}
