@@ -1,6 +1,6 @@
 # NurseFlow — สถานะโปรเจกต์
 
-อัปเดตล่าสุด: 10 ธ.ค. 2569 (2026-12-10) · สาขา `Ai` · HEAD `0f33bf7` · ในเครื่องล้ำหน้า GitHub 3 Commit (ล่าสุดที่ Push คือ `6bb034c`) · **Tailwind CSS Migration ทำเสร็จใน working tree แล้ว แต่ยังไม่ Commit/Push**
+อัปเดตล่าสุด: 10 ธ.ค. 2569 (2026-12-10) · สาขา `Ai` · Commit ล่าสุดบนโค้ดคือ `44f669f` (ต่อจาก `c3ddeff` Tailwind CSS Migration) และอัปเดตเอกสาร/Push ขึ้น `origin/Ai`
 
 กติกาของไฟล์นี้: อัปเดตทุกครั้งที่จบงานสำคัญ แยก "ทำเสร็จจริง (ตรวจแล้ว)" ออกจาก "แผน" และไม่เดา ข้อกำหนดถาวรอยู่ที่ `CLAUDE.md`/`AGENTS.md` ไม่บันทึกรายชื่อบุคลากรจริง รหัสผ่าน หรือ API Key
 จุดที่หยุดงานและวิธีทำต่ออยู่ที่ `docs/HANDOFF.md`
@@ -19,18 +19,13 @@
 | `07ea758` | ปฏิทินตารางต่อเนื่อง 7 คอลัมน์ · Typography มาตรฐานเดียวกันทั้งสองหน้า |
 | `288d1a5` | `CLAUDE.md`, `docs/PROJECT_STATUS.md`, ชุดทดสอบใน `tests/` |
 | `0f33bf7` | อัปเดต PROJECT_STATUS หลัง Commit ปฏิทิน Typography เอกสาร และชุดทดสอบ |
+| `c3ddeff` | ย้ายสไตล์ทั้ง Frontend เป็น Tailwind CSS v4 (React + `roster.html` + `@theme` + custom variants + ชุดตรวจหน้าตา `ui-*` + เอกสารส่งต่อ; เทียบ `baseline` 61 สถานะได้ 0 ความต่าง) |
+| `44f669f` | ยกเลิก Scrollbar ภายในกล่องเวรเช้า–บ่าย–ดึก (`ShiftBox.tsx`) ให้สูงตามเนื้อหาและขอบล่างทั้ง 3 กล่องตรงกันบน Desktop |
 
-### 1.2 ทำเสร็จจริงแต่ยังไม่ Commit — Tailwind CSS Migration
+### 1.2 สถานะเพิ่มเติมของ Tailwind Migration
 
-| ส่วน | สถานะ |
-|---|---|
-| `tailwindcss` + `@tailwindcss/vite` ^4.3.5 และ plugin ใน `vite.config.ts` | ทำแล้ว |
-| `src/index.css` เป็นจุดเข้า Tailwind + `@theme` (โทเคนสี/ขนาด/ฟอนต์/มุม) ไม่ใช้ Preflight | ทำแล้ว |
-| หน้าตารางเวร (React: App, Sidebar, Toolbar, Calendar, DayDetail, ShiftBox, RosterTable, `ui.ts`, `index.html`) | แปลงเป็น utility ครบ |
-| `frontend/roster.html` (หน้าจัดการรายชื่อ) | แปลงครบทั้ง Markup, JS ที่สร้าง DOM, ฟอร์ม, หน้าต่างนำเข้า; ลิงก์ `index.css`; เหลือ `@font-face` |
-| `src/legacy.css` (สำเนา CSS เดิม) | ลบแล้ว (ต้นฉบับอยู่ใน git history) |
-| ชุดตรวจหน้าตา `tests/tools/ui-snapshot.mjs`/`ui-compare.mjs` | พร้อมใช้ · เทียบ 61 สถานะไม่พบความต่าง |
-| ชุด e2e | ผ่านทั้ง 5 ไฟล์หลังแปลง (ไม่ได้ลดความเข้มการตรวจ) |
+- `src/legacy.css` ถูกลบแล้ว (ต้นฉบับอยู่ใน git history)
+- `@font-face` 4 ชุด (~739 KB base64) ใน `frontend/roster.html` **ยังคงไว้** รอเจ้าของโปรเจกต์ตัดสินใจลบหรือไม่
 
 ### 1.3 สิ่งที่ยืนยันแล้วว่า "ไม่ได้ทำ" (ห้ามเข้าใจผิดว่ามีแล้ว)
 
@@ -38,16 +33,27 @@
 
 ---
 
-## 2. ผลการทดสอบล่าสุด (หลัง Tailwind Migration, 10 ธ.ค. 2569)
+## 2. ผลการทดสอบล่าสุด (หลัง Commit `44f669f`, 10 ธ.ค. 2569)
 
-### 2.1 ชุดตรวจหน้าตา
+### 2.1 ชุดตรวจหน้าตา (`ui-snapshot` / `ui-compare`)
 
-`node tests/tools/ui-snapshot.mjs after-roster3` → 61 สถานะ, JavaScript Error 0
-`node tests/tools/ui-compare.mjs baseline after-roster3` → **NO DIFFERENCES** (สไตล์ต่าง 0/61 สถานะ · ภาพต่าง 0/61 ภาพ)
+- หลัง `c3ddeff`: `baseline` vs `after-roster3` → **NO DIFFERENCES** (สไตล์ 0/61, ภาพ 0/61, JS Error 0)
+- หลัง `44f669f`: `node tests/tools/ui-snapshot.mjs after-shiftbox` → 61 สถานะ, JavaScript Error 0
+- `node tests/tools/ui-compare.mjs baseline after-shiftbox`:
+  - 35 สถานะของ `app-roster-*` และ `ros-*`: **ต่าง 0 องค์ประกอบ, ภาพต่าง 0 ภาพ**
+  - 26 สถานะของ `sch-*`: ความต่างด้าน CSS เกิดขึ้นเฉพาะใน `ShiftBox` (`flex`, `flex-direction: column`, ปลด `max-height: 270px` และ `overflow: auto`), `grid-template-rows` ของ `.details` (`313.688px → 321px` บน Desktop) และพิกัดแนวตั้งของส่วนล่างที่ขยับตาม (+7px บน Desktop / +14–15px บน Mobile) — **0 ความต่างนอกขอบเขตที่ได้รับอนุญาต**
+  - `baseline` เดิมยังคงเดิม ไม่ได้เขียนทับ
 
-ค่าฐาน `baseline` จับจากโค้ดที่ Commit `0f33bf7` และตรวจแล้วว่านิ่ง (จับซ้ำ 4 ครั้งไม่มีความต่าง) · ภาพมีชื่อบุคลากร เก็บในโฟลเดอร์ชั่วคราวเท่านั้น
+### 2.2 การตรวจกล่องเวรเช้า–บ่าย–ดึกบนเบราว์เซอร์จริง (Chrome headless, พอร์ต 5174)
 
-### 2.2 ชุด e2e (Dev Server 5174, Chrome headless)
+- ตรวจที่ความกว้าง `1400`, `1280`, `601`, `600`, `390` (วันที่ 1 และ 15 ม.ค.):
+  - ไม่มี Scrollbar ภายใน (`overflowY: visible`, `scrollHeight === clientHeight` ทุกกล่อง)
+  - แสดงครบทั้ง 3 เวร (`6 / 6 / 5` คน) พร้อม `ทีม 1`/`ทีม 2` และ `มือ 1–3`/`มือ 1–5` ไม่มีข้อมูลถูกตัด
+  - Desktop (`1400`, `1280`, `601`): กล่องทั้งสามสูงเท่ากัน `321px` ขอบล่างตรงกัน
+  - Mobile (`600`, `390`): ยุบเป็น 1 คอลัมน์ ไม่ล้นแนวนอน (`pageOverflowX: false`)
+  - สีพื้น/สีอักษรหัวเวร ฟอนต์ ขนาด `14px` `line-height: 21.7px` (`1.55`) และน้ำหนักคงเดิม, 0 JS Error
+
+### 2.3 ชุด e2e (Dev Server 5174, Chrome headless)
 
 | ไฟล์ | ผล | exit |
 |---|---|---|
@@ -57,11 +63,11 @@
 | `tests/e2e/schedule-page.mjs` | ผ่าน 26 ข้อ | 0 |
 | `tests/e2e/roster-page.mjs` | ผ่าน 36 ข้อ | 0 |
 
-### 2.3 Static checks / Build
+### 2.4 Static checks / Build
 
 `npx tsc -b` ผ่าน · `npx eslint .` ผ่าน · `npx vite build` ผ่าน (exit 0)
 
-### 2.4 ผลรอบพัฒนาก่อนหน้า (ก่อน Tailwind)
+### 2.5 ผลรอบพัฒนาก่อนหน้า (ก่อน Tailwind)
 
 `npx tsc -b`, `npx eslint .`, `vite build` ผ่าน · ตรวจหน้าจัดการรายชื่อเทียบตารางเวร 365 วันด้วย Nurse ID ครบ · ปฏิทินเทียบก่อน/หลังแก้ 365 วันตรง · ตารางรายบุคคลเรียง ก–ฮ ไม่สลับคน (63 × 12) · Typography 75 องค์ประกอบตรงมาตรฐาน · รีวิวโค้ดหน้าจัดการรายชื่อ ไม่พบปัญหาร้ายแรง
 ข้อจำกัด: ผลเทียบก่อน/หลังบางส่วนทำด้วยคำสั่งอินไลน์ที่ไม่ได้บันทึก รันซ้ำไม่ได้ · Excel ตรวจแค่ดาวน์โหลดได้ · ทดสอบเฉพาะ Chrome
@@ -70,8 +76,8 @@
 
 ## 3. งานที่ยังไม่ได้ทำ (แผน)
 
-- Commit/Push งาน Tailwind เมื่อเจ้าของสั่ง
 - ลบ `@font-face` ที่ฝังใน `roster.html` (~739 KB) หลังเจ้าของยืนยัน
+- รวมสาขา `Ai` เข้า `main` เมื่อเจ้าของสั่ง
 - OR-Tools คำนวณตารางเวรจริง · Supabase · FastAPI (ยังไม่ได้ตัดสินใจรายละเอียด ต้องรอสั่ง)
 - ยืนยันปฏิทินปี 2570 และวันสำคัญกับโรงพยาบาล · ตัดสินใจนโยบายวันหยุด `balanced`/`base`
 - ตัดสินใจเรื่องฟอนต์ การเรียง Excel ตัวสร้างข้อมูล `gen.cjs`
@@ -96,9 +102,8 @@
 
 ## 5. ขั้นตอนถัดไป (ข้อเสนอ ยังไม่ได้ตกลง)
 
-1. ตรวจงานค้างใน working tree แล้ว Commit/Push เมื่อเจ้าของสั่ง (ยังห้าม Commit เอง)
-2. ตัดสินใจลบ `@font-face` ใน `roster.html`
-3. นำ Design Preview 2 ไฟล์ใส่ `docs/`
-4. ตัดสินใจ `gen.cjs`, ฟอนต์, ลำดับ Excel
-5. ยืนยันปฏิทิน 2570 วันสำคัญ นโยบายวันหยุดกับโรงพยาบาล
-6. เมื่อพร้อมจึงเริ่ม OR-Tools / FastAPI / Supabase (ต้องคงกฎ 6–6–5 กลุ่มบุคลากร ความเท่าเทียม)
+1. ตัดสินใจลบ `@font-face` ใน `roster.html`
+2. นำ Design Preview 2 ไฟล์ใส่ `docs/`
+3. ตัดสินใจ `gen.cjs`, ฟอนต์, ลำดับ Excel และกำหนดเวลารวมสาขา `Ai` เข้า `main`
+4. ยืนยันปฏิทิน 2570 วันสำคัญ นโยบายวันหยุดกับโรงพยาบาล
+5. เมื่อพร้อมจึงเริ่ม OR-Tools / FastAPI / Supabase (ต้องคงกฎ 6–6–5 กลุ่มบุคลากร ความเท่าเทียม)

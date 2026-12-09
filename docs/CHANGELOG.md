@@ -2,7 +2,16 @@
 
 รูปแบบ: ใหม่สุดอยู่บน ตามลำดับ Commit บนสาขา `Ai` (ไม่มีรายชื่อบุคลากรจริง)
 
-## ยังไม่ Commit (10 ธ.ค. 2569) — Tailwind CSS Migration (เสร็จใน working tree)
+## 10 ธ.ค. 2569 (หลัง `44f669f`) — อัปเดตเอกสารสถานะและส่งต่อ
+
+- อัปเดต `AGENTS.md`, `docs/PROJECT_STATUS.md`, `docs/CHANGELOG.md`, `docs/HANDOFF.md` ให้ตรงกับสถานะ Git และผลทดสอบล่าสุดหลัง Commit `c3ddeff` และ `44f669f` พร้อม Push ขึ้น `origin/Ai`
+
+## `44f669f` — ยกเลิก Scrollbar ภายในกล่องเวรและปรับความสูง 3 กล่องให้เท่ากัน
+
+- แก้ `frontend/src/components/ShiftBox.tsx` เอา `max-h-[270px] overflow-auto` ออก และใช้ `flex h-full flex-col` + `grow` ให้กล่องเวรเช้า–บ่าย–ดึกสูงตามเนื้อหาและขอบล่างตรงกันบน Desktop
+- ตรวจบนเบราว์เซอร์จริง (`1400`, `1280`, `601`, `600`, `390`), ผ่าน `tsc`/`eslint`/`vite build`, e2e ทั้ง 5 ไฟล์ (79 ข้อ) และ `ui-compare` (`after-shiftbox` vs `baseline` พบความต่างเฉพาะ `ShiftBox`/`DayDetail` และพิกัดที่ขยับลงเท่านั้น)
+
+## `c3ddeff` — ย้ายสไตล์ทั้ง Frontend เป็น Tailwind CSS v4
 
 - เพิ่ม `tailwindcss` + `@tailwindcss/vite` ^4.3.5; plugin ใน `vite.config.ts`
 - `src/index.css` เป็นจุดเข้า Tailwind + `@theme` (ไม่ใช้ Preflight) + `@custom-variant` (`mouse`, `lte-*`, `cq-lte-*`) + `@utility select-chevron` + base 2 กฎ

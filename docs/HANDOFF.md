@@ -1,15 +1,17 @@
 # HANDOFF — ส่งต่องาน NurseFlow
 
-อัปเดต: 10 ธ.ค. 2569 (2026-12-10) หลังทำ **Tailwind CSS Migration เสร็จใน working tree** (ยังไม่ Commit ยังไม่ Push)
-เอกสารนี้เขียนจากการตรวจผลจริง: ชุดตรวจหน้าตา 61 สถานะ, e2e 5 ไฟล์, TypeScript, ESLint, Build และ JavaScript Error
+อัปเดต: 10 ธ.ค. 2569 (2026-12-10) หลังทำ **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวร (`44f669f`) เสร็จสมบูรณ์และตรวจผลจริงแล้ว** (พร้อม Push ขึ้น `origin/Ai`)
+เอกสารนี้เขียนจากการตรวจผลจริง: ชุดตรวจหน้าตา 61 สถานะ, การตรวจกล่องเวรบนเบราว์เซอร์จริง, e2e 5 ไฟล์, TypeScript, ESLint, Build และ JavaScript Error
 
 ## 0. สรุป 30 วินาที
 
-- **Tailwind CSS Migration เสร็จแล้วทั้งสองหน้า** ทั้งแอป React (ตารางเวร) และ `frontend/roster.html` (หน้าจัดการรายชื่อ) — DOM/ข้อมูล/Logic เดิม ไม่มีการออกแบบใหม่
-- **ชุดตรวจหน้าตา:** เทียบ `baseline` กับ `after-roster3` ครบ **61 สถานะ → ต่าง 0 องค์ประกอบ, ภาพต่าง 0 ภาพ, JavaScript Error 0**
-- **e2e ผ่านทั้งหมด:** `schedule-page` 26 ข้อ, `calendar` 8, `schedule-search` 5, `holiday-text` 4, `roster-page` 36 (exit 0 ทุกไฟล์)
+- **Tailwind CSS Migration (`c3ddeff`) และงานแก้ Scrollbar กล่องเวร (`44f669f`) เสร็จแล้ว** — ทั้งแอป React (ตารางเวร) และ `frontend/roster.html` (หน้าจัดการรายชื่อ)
+- **ชุดตรวจหน้าตา:**
+  - หลัง `c3ddeff`: เทียบ `baseline` กับ `after-roster3` ครบ **61 สถานะ → ต่าง 0 องค์ประกอบ, ภาพต่าง 0 ภาพ, JavaScript Error 0**
+  - หลัง `44f669f`: เทียบ `baseline` กับ `after-shiftbox` ครบ 61 สถานะ → `ros-*` / `app-roster-*` 35 สถานะต่าง 0, `sch-*` 26 สถานะต่างเฉพาะส่วน `ShiftBox`/`DayDetail` และพิกัดแนวตั้งที่ขยับลง (0 ความต่างนอกขอบเขต, JavaScript Error 0)
+- **e2e ผ่านทั้งหมดหลัง `44f669f`:** `schedule-page` 26 ข้อ, `calendar` 8, `schedule-search` 5, `holiday-text` 4, `roster-page` 36 (รวม 79 ข้อ, exit 0 ทุกไฟล์)
 - **`npx tsc -b`, `npx eslint .`, `vite build` ผ่าน** (exit 0)
-- **ยังไม่ Commit/Push** · `@font-face` ฝังใน `roster.html` (~739 KB) **ยังคงไว้** รอเจ้าของโปรเจกต์ตัดสินใจ · `src/legacy.css` ถูกลบแล้ว
+- `@font-face` ฝังใน `roster.html` (~739 KB) **ยังคงไว้** รอเจ้าของโปรเจกต์ตัดสินใจ · `src/legacy.css` ถูกลบแล้ว
 - ไม่มี Backend / Supabase / FastAPI / OR-Tools และไม่มีการคำนวณตารางเวรใหม่
 
 ## 1. ลำดับการอ่านและเอกสารทั้งหมด
@@ -33,7 +35,7 @@
 - `node_modules` ติดตั้งแล้วใน `frontend/` (รวม `tailwindcss` กับ `@tailwindcss/vite` ^4.3.5) · `npm audit` แจ้งช่องโหว่ระดับปานกลาง 4 รายการจากไลบรารี Excel เดิม (`write-excel-file`) ไม่เกี่ยวกับ Tailwind (อย่ารัน `npm audit fix --force`)
 - ข้อควรระวังเชลล์: Git Bash กลืนแบ็กสแลช/เครื่องหมายคำพูดใน `node -e` ที่ซับซ้อน → เขียนสคริปต์ลงไฟล์ · ไฟล์ในโปรเจกต์บางไฟล์เป็น CRLF (การแทนที่สตริงที่มี `\n` ล้มเหลวเงียบ ๆ → ใช้เครื่องมือแก้ไฟล์)
 
-## 3. Tailwind CSS Migration — ทำเสร็จแล้ว (ยังไม่ Commit)
+## 3. Tailwind CSS Migration (`c3ddeff`) และงานแก้ Scrollbar กล่องเวร (`44f669f`) — เสร็จแล้ว
 
 ### 3.1 ขอบเขตที่ทำ
 
@@ -55,7 +57,7 @@
 8. **คงชื่อคลาส hook เดิม** ที่ JS/ชุดทดสอบใช้ (`row`, `tag`, `name-line`, `duty-*`, `off-list`, `is-editing`, ฯลฯ) คู่กับ utility — ไม่มี CSS ซ้ำซ้อนและไม่ต้องแก้ selector ของ e2e
 9. **โครงสร้าง DOM ไม่เปลี่ยน** เปลี่ยนเฉพาะ `class`/`style` เพื่อให้ชุดตรวจเทียบตามพาธใน DOM ได้
 
-### 3.3 ไฟล์ที่แก้/เพิ่ม (ยังไม่ Commit)
+### 3.3 ไฟล์ที่แก้/เพิ่ม (`c3ddeff` และ `44f669f`)
 
 | ไฟล์ | สถานะ |
 |---|---|
@@ -84,12 +86,13 @@
 - Radio/Checkbox: ต้องมี `bg-white` และ `text-body leading-[1.55]` เพื่อให้ได้พื้นขาว/ขนาดตัวอักษรเดิม
 - คง `[hidden]`, `empty:*`, `[&.is-editing]:*`, `backdrop:bg-backdrop`, `motion-reduce:transition-none` ให้พฤติกรรมเดิม
 
-### 3.5 ผลตรวจล่าสุด (10 ธ.ค. 2569)
+### 3.5 ผลตรวจล่าสุด (หลัง `44f669f`, 10 ธ.ค. 2569)
 
 | รายการ | ผล |
 |---|---|
-| `node tests/tools/ui-snapshot.mjs after-roster3` | 61 สถานะ, JavaScript Error 0 |
-| `node tests/tools/ui-compare.mjs baseline after-roster3` | **NO DIFFERENCES** (สไตล์ 0/61 สถานะ, ภาพ 0/61) |
+| `node tests/tools/ui-snapshot.mjs after-shiftbox` | 61 สถานะ, JavaScript Error 0 |
+| `node tests/tools/ui-compare.mjs baseline after-shiftbox` | 35 สถานะ (`ros-*`, `app-roster-*`) ต่าง 0 · 26 สถานะ (`sch-*`) ต่างเฉพาะ `ShiftBox`/`DayDetail` และพิกัดลงล่าง (+7px/+14–15px) · 0 ความต่างนอกขอบเขต |
+| ตรวจ `ShiftBox` จริง (`1400`, `1280`, `601`, `600`, `390`) | ไม่มี Scrollbar ภายใน, ครบ `6/6/5` คน, Desktop สูงเท่ากัน `321px`, Mobile ไม่ล้น |
 | `node tests/e2e/schedule-page.mjs` | ผ่าน 26 ข้อ, exit 0 |
 | `node tests/e2e/calendar.mjs` | ผ่าน 8 ข้อ, exit 0 |
 | `node tests/e2e/schedule-search.mjs` | ผ่าน 5 ข้อ, exit 0 |
@@ -100,7 +103,6 @@
 ### 3.6 สิ่งที่ยังค้างเฉพาะ Migration
 
 1. **ลบ `@font-face` ใน `roster.html`** (~739 KB) — ต้องได้รับอนุญาตจากเจ้าของก่อน เพราะเป็นฟอนต์ฝังของต้นฉบับ แม้ปัจจุบันไม่มีกฎใช้
-2. Commit/Push เมื่อเจ้าของสั่งเท่านั้น
 
 ### 3.7 ถ้าต้องสร้างค่าฐานใหม่ (เมื่อโฟลเดอร์ชั่วคราวถูกลบ)
 
@@ -123,7 +125,7 @@
 
 ## 6. เรื่องที่รอเจ้าของโปรเจกต์ตัดสินใจ
 
-1. Commit/Push สาขา `Ai` (ในเครื่องล้ำหน้า GitHub 3 Commit) และจะรวมเข้า `main` เมื่อไร
+1. จะรวมสาขา `Ai` เข้า `main` เมื่อไร
 2. ลบ `@font-face` ที่ฝังใน `roster.html` (~739 KB ที่ไม่ได้ใช้) หรือไม่
 3. ไฟล์ Design Preview 2 ไฟล์ (`docs/NurseFlow_Roster_Design_Preview_V3.html`, `docs/NurseFlow_Calendar_Design_Preview.html`) ยังไม่มีในโฟลเดอร์ — หน้ารายชื่อและปฏิทินทำตามคำอธิบายเป็นข้อความ
 4. ฟอนต์: เครื่องนี้ไม่มี IBM Plex Sans Thai/Noto Sans Thai → แสดง Tahoma (น้ำหนัก 600 = 700) จะฝังฟอนต์ไทยเข้าแอปหรือไม่

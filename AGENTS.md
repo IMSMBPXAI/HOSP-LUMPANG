@@ -3,8 +3,8 @@
 อ่านไฟล์นี้ก่อนทำอะไรทุกครั้ง แล้วอ่านต่อตามลำดับ: `docs/HANDOFF.md` → `docs/PROJECT_STATUS.md` → `docs/REQUIREMENTS.md` → `docs/ARCHITECTURE.md` → `docs/DESIGN_SYSTEM.md` → `docs/CHANGELOG.md`
 (`CLAUDE.md` เป็นข้อกำหนดชุดเดียวกันสำหรับ Claude Code มีเนื้อหาซ้ำกับไฟล์นี้ ถ้าแก้ข้อกำหนดที่อนุมัติแล้ว ให้แก้ทั้งสองไฟล์)
 
-> **สถานะ ณ 10 ธ.ค. 2569:** งาน **Tailwind CSS Migration ทำเสร็จแล้วใน working tree แต่ยังไม่ Commit และยังไม่ Push**
-> ทั้งหน้าตารางเวร (React) และ `frontend/roster.html` ถูกแปลงเป็น utility class แล้ว · ชุดตรวจหน้าตา 61 สถานะเทียบ `baseline` ได้ **0 ความต่าง** · e2e ทั้ง 5 ไฟล์ผ่าน · `tsc`/`eslint`/`vite build` ผ่าน
+> **สถานะ ณ 10 ธ.ค. 2569:** งาน **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวรเช้า/บ่าย/ดึก (`44f669f`) เสร็จสิ้นและทดสอบครบแล้ว** (พร้อม Push สาขา `Ai`)
+> ทั้งหน้าตารางเวร (React) และ `frontend/roster.html` ใช้ Tailwind v4 utility class แล้ว · หลังแก้ [ShiftBox.tsx](file:///C:/costume/NurseFlow/frontend/src/components/ShiftBox.tsx) e2e ทั้ง 5 ไฟล์ (79 ข้อ) ผ่าน · `tsc`/`eslint`/`vite build` ผ่าน · ตรวจหน้าตารางเวรบน Desktop/Mobile ผ่าน · ตรวจ 61 สถานะเทียบ `baseline` พบความต่างเฉพาะ `ShiftBox`/`DayDetail` และพิกัดที่ขยับลงเท่านั้น (0 ความต่างนอกขอบเขต)
 > ยังคง `@font-face` ที่ฝังใน `roster.html` ไว้ (รอเจ้าของโปรเจกต์ตัดสินใจ) — **อ่าน `docs/HANDOFF.md` ก่อนแก้โค้ดใด ๆ** และตรวจ `git status` ก่อนเชื่อสถานะ
 
 ## โปรเจกต์คืออะไร
@@ -26,7 +26,7 @@ NurseFlow คือเว็บ Frontend ต้นแบบสำหรับจ
 
 ## กฎที่ห้ามละเมิด
 
-1. **Commit/Push เฉพาะเมื่อเจ้าของโปรเจกต์สั่ง** ปัจจุบัน: HEAD `0f33bf7` ในเครื่อง ล้ำหน้า GitHub 3 Commit (ล่าสุดที่ Push คือ `6bb034c`) repo เป็นแบบส่วนตัว ไม่เคย Push ไปสาขา `main`
+1. **Commit/Push เฉพาะเมื่อเจ้าของโปรเจกต์สั่ง** สาขาหลักในการทำงานคือ `Ai` (repo เป็นแบบส่วนตัว ไม่เคย Push ไปสาขา `main`)
 2. **ห้ามเขียนชื่อบุคลากร รหัสผ่าน หรือ API Key ลงเอกสาร ชุดทดสอบ หรือที่ใดใน repo ที่ซ้ำข้อมูลเดิม** ชื่อมีเฉพาะใน `frontend/src/data/nurses.ts` และ `docs/NurseFlow_2570_V7_13.html` (repo ส่วนตัว) ชุดทดสอบอ่านชื่อจาก `docs/` ตอนรัน ภาพหน้าจอและ JSON ของชุดตรวจมีชื่อ ให้เก็บในโฟลเดอร์ชั่วคราวของระบบเท่านั้น
 3. **ห้ามแก้ข้อมูลและ Logic การจัดเวร:** `src/lib/shift.ts` (ย้ายมาจากต้นฉบับ ห้ามแก้เงื่อนไขหรือลำดับ) `src/data/schedule.ts` `src/data/nurses.ts` (ไฟล์สร้างอัตโนมัติ ห้ามแก้ด้วยมือ) กฎ 6–6–5 กลุ่มบุคลากร และการหมุนมือ
 4. จับคู่บุคลากรด้วย **Nurse ID** (`nf-01`…`nf-63`) เสมอ ห้ามใช้ชื่อหรือลำดับการแสดงผลเป็นตัวอ้างอิง
