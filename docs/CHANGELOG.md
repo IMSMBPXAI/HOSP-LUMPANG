@@ -2,11 +2,19 @@
 
 รูปแบบ: ใหม่สุดอยู่บน ตามลำดับ Commit บนสาขา `Ai` (ไม่มีรายชื่อบุคลากรจริง)
 
-## 10 ธ.ค. 2569 (หลัง `9c5c306`) — อัปเดตเอกสารให้ครอบคลุมงานล่าสุด และเพิ่มกฎปิดงาน
+## ปรับปรุงสถานะเอกสารให้เป็นปัจจุบัน (10 ธ.ค. 2569)
 
-- แก้เฉพาะไฟล์ `.md` (ไม่แตะโค้ด UI ข้อมูลบุคลากร หรือ Logic การจัดเวร) · **ยังไม่ Commit/Push** (รอเจ้าของโปรเจกต์สั่ง)
+- ตรวจไฟล์ `.md` ทั้งหมดและแก้ข้อความสถานะ Git ที่ล้าสมัย (ใน `AGENTS.md`, `CLAUDE.md`, `docs/REQUIREMENTS.md`, `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/CHANGELOG.md`) ให้อ้างอิงงานและ commit ที่เสร็จแล้ว และชี้ไปที่คำสั่ง `git` สำหรับสถานะปัจจุบัน ไม่บันทึกสถานะชั่วคราว คงประวัติและรายละเอียดฟีเจอร์ไว้ครบ ไม่แตะโค้ด UI Logic หรือข้อมูลบุคลากร
+
+## `b1e92a7` — ปรับปรุงสถานะเอกสารให้ตรงกับ Git
+
+- แก้ข้อความสถานะใน `docs/PROJECT_STATUS.md` และ `docs/HANDOFF.md` ให้ตรงกับผล Push ของ `7c260f4`
+
+## `7c260f4` — อัปเดตเอกสารระบบและสถานะงาน NurseFlow
+
+- แก้เฉพาะไฟล์ `.md` 9 ไฟล์ (ไม่แตะโค้ด UI ข้อมูลบุคลากร หรือ Logic การจัดเวร)
 - เพิ่มกฎถาวรใน `AGENTS.md` (ข้อ 10 + Definition of Done), `CLAUDE.md` (ข้อ 10) และ `docs/REQUIREMENTS.md` (R10.10): ทำงานเสร็จทุกครั้งต้องอัปเดตเอกสารที่เกี่ยวข้องก่อน Commit และ Push
-- แก้ข้อความที่ล้าสมัย: `main` ไม่ได้อยู่ที่ commit แรกแล้ว (ชี้ `9c5c306` เท่ากับ `Ai`) · ตำแหน่งตัวเลือกวันที่ในหน้าจัดการรายชื่อ · Tailwind "ยังไม่ Commit" ใน REQUIREMENTS
+- แก้ข้อความที่ล้าสมัยในตอนนั้น: `main` ไม่ได้อยู่ที่ commit แรกแล้ว (ถูก fast-forward ตาม `Ai`) · ตำแหน่งตัวเลือกวันที่ในหน้าจัดการรายชื่อ · Tailwind "ยังไม่ Commit" ใน REQUIREMENTS
 - รันตรวจซ้ำบน `9c5c306`: `tsc`, `eslint`, `vite build` ผ่าน · e2e 5 ไฟล์ รวม 79/79 ผ่าน (รายละเอียดใน `docs/PROJECT_STATUS.md` ข้อ 2)
 
 ## `9c5c306` — ย้ายตัวเลือกวันที่หน้าจัดการรายชื่อมาไว้ใต้หัวข้อรายชื่อทีม
@@ -40,7 +48,7 @@
 - ปรับ `tests/e2e/holiday-text.mjs` ให้ตรวจด้วยคลาส hook ที่ยังคงอยู่ (ความเข้มเท่าเดิม)
 - ผ่าน `tsc`, `eslint`, `vite build`, e2e ทั้ง 5 ไฟล์ (schedule-page 26, roster-page 36, calendar 8, holiday-text 4, schedule-search 5)
 - เพิ่มเอกสารส่งต่อ: `AGENTS.md`, `docs/HANDOFF.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `CHANGELOG.md`; เขียน `PROJECT_STATUS.md` ใหม่
-- (บันทึกตอนทำ) ขณะนั้นยังไม่ Commit; ต่อมา Commit เป็น `c3ddeff` แล้ว · รอตัดสินใจลบ `@font-face` (HANDOFF ข้อ 3.6)
+- งานนี้ Commit เป็น `c3ddeff` · รอตัดสินใจลบ `@font-face` (HANDOFF ข้อ 3.6)
 
 ## `0f33bf7` — อัปเดต PROJECT_STATUS หลัง Commit ปฏิทิน Typography เอกสาร และชุดทดสอบ
 

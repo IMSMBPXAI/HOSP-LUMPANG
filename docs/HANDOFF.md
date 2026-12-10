@@ -1,11 +1,11 @@
 # HANDOFF — ส่งต่องาน NurseFlow
 
-อัปเดต: 10 ธ.ค. 2569 (2026-12-10) หลัง commit `9c5c306` (ย้ายตัวเลือกวันที่หน้าจัดการรายชื่อมาไว้ใต้หัวข้อ "รายชื่อทีม") ต่อจาก **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวร (`44f669f`)** — Push แล้วทั้ง `origin/Ai` และ `origin/main`
+อัปเดต: 10 ธ.ค. 2569 (2026-12-10) งานโค้ดล่าสุด `9c5c306` (ย้ายตัวเลือกวันที่หน้าจัดการรายชื่อมาไว้ใต้หัวข้อ "รายชื่อทีม") ต่อจาก **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวร (`44f669f`)** ตามด้วย commit เอกสาร `7c260f4`, `b1e92a7`
 เอกสารนี้เขียนจากการตรวจผลจริง: ชุดตรวจหน้าตา 61 สถานะ, การตรวจกล่องเวรบนเบราว์เซอร์จริง, e2e 5 ไฟล์, TypeScript, ESLint, Build และ JavaScript Error
 
 ## 0. สรุป 30 วินาที
 
-- **สถานะ Git (ตรวจ 10 ธ.ค. 2569):** Commit โค้ดล่าสุด `9c5c306` · Commit เอกสาร `7c260f4` ("อัปเดตเอกสารระบบและสถานะงาน NurseFlow") **Push สำเร็จแล้วทั้ง `origin/Ai` และ `origin/main`** (ตรวจด้วย `git ls-remote`) — รัน `git log`/`git branch -vv`/`git status` ก่อนเชื่อบรรทัดนี้ เพราะอาจมี commit ใหม่กว่า
+- **สถานะ Git (ตรวจ 10 ธ.ค. 2569):** งานโค้ดล่าสุด `9c5c306` · commit เอกสาร `7c260f4` ("อัปเดตเอกสารระบบและสถานะงาน NurseFlow") และ `b1e92a7` ("ปรับปรุงสถานะเอกสารให้ตรงกับ Git") Push ขึ้น `origin/Ai` และ `origin/main` สำเร็จแล้ว (ตรวจด้วย `git ls-remote`) — สถานะ Git ปัจจุบันให้ตรวจด้วย `git log`/`git branch -vv`/`git status` เสมอ เพราะอาจมี commit ใหม่กว่า
 - **`9c5c306`:** ตัวเลือก วัน/เดือน/ปีในหน้าจัดการรายชื่อ (`.hand-date`) ย้ายมาไว้ใต้หัวข้อ "รายชื่อทีม" ชิดซ้าย เหนือช่องค้นหา · ปรับข้อทดสอบใน `roster-page.mjs` ให้ตรวจตำแหน่งนี้ด้วยพิกัดจริง
 - **ผลตรวจรอบล่าสุดบน `9c5c306`:** `tsc`/`eslint`/`vite build` ผ่าน · e2e **79/79 ผ่าน** (schedule-page 26, roster-page 36, calendar 8, holiday-text 4, schedule-search 5) · ยังไม่ได้รัน `ui-snapshot`/`ui-compare` หลัง commit นี้
 - **กฎถาวรใหม่:** ทำงานเสร็จทุกครั้งต้องอัปเดตเอกสารที่เกี่ยวข้องก่อน Commit และ Push (AGENTS.md ข้อ 10, CLAUDE.md ข้อ 10, REQUIREMENTS R10.10)
@@ -136,7 +136,7 @@
 
 ## 6. เรื่องที่รอเจ้าของโปรเจกต์ตัดสินใจ
 
-1. (ตัดสินใจแล้ว) `main` ถูก fast-forward ให้ตรง `Ai` ที่ `9c5c306` · เอกสารรอบ 10 ธ.ค. 2569 Commit และ Push แล้วใน `7c260f4`
+1. (ตัดสินใจแล้ว) `main` ถูก fast-forward ให้ตรง `Ai` (ไม่ Force Push) · ไม่มีงานค้างเรื่องนี้
 2. ลบ `@font-face` ที่ฝังใน `roster.html` (~739 KB ที่ไม่ได้ใช้) หรือไม่
 3. ไฟล์ Design Preview 2 ไฟล์ (`docs/NurseFlow_Roster_Design_Preview_V3.html`, `docs/NurseFlow_Calendar_Design_Preview.html`) ยังไม่มีในโฟลเดอร์ — หน้ารายชื่อและปฏิทินทำตามคำอธิบายเป็นข้อความ
 4. ฟอนต์: เครื่องนี้ไม่มี IBM Plex Sans Thai/Noto Sans Thai → แสดง Tahoma (น้ำหนัก 600 = 700) จะฝังฟอนต์ไทยเข้าแอปหรือไม่
