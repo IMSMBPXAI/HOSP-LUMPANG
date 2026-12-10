@@ -105,17 +105,27 @@ check('all days: shift column headers show real counts', bad.head.length === 0, 
 
 // ================= 3) โครงหน้าตามสเปก =================
 await setDate('2027-01-01')
-const ui = await ev(`({
-  subhead: [...document.querySelector('.subhead').children].map(e => e.tagName + (e.id ? '#' + e.id : '') + (e.classList.contains('hand-date') ? '.hand-date:' + e.querySelectorAll('select').length : '')),
-  sections: [...document.querySelectorAll('#rows h3')].map(h => h.textContent),
-  text: document.body.textContent,
-  listCount: !!document.getElementById('list-count'),
-  buttons: [...document.querySelectorAll('#rows button.edit')].every(b => b.textContent === 'แก้ไข' && !b.querySelector('svg,img')),
-  filters: ['query', 'shift-filter', 'filter'].every(i => !!document.getElementById(i)),
-  metrics: [...document.querySelectorAll('#metrics .metric')].map(m => m.textContent),
-  hero: [...document.querySelectorAll('.hero-actions button')].map(b => b.textContent)
-})`)
-check('date selectors sit next to the "รายชื่อทีม" heading', JSON.stringify(ui.subhead) === '["H2#roster","DIV.hand-date:3"]', ui.subhead.join(' + '))
+const ui = await ev(`(() => {
+  const h = document.getElementById('roster').getBoundingClientRect()
+  const hd = document.querySelector('.hand-date')
+  const hdr = hd.getBoundingClientRect()
+  const q = document.getElementById('query').getBoundingClientRect()
+  return {
+    subhead: [...document.querySelector('.subhead').children].map(e => e.tagName + (e.id ? '#' + e.id : '')),
+    selects: [...hd.querySelectorAll('select')].map(s => s.id),
+    belowHeading: hdr.top >= h.bottom - 0.5,
+    leftAligned: Math.abs(hdr.left - h.left) < 1,
+    aboveSearch: hdr.bottom <= q.top + 0.5,
+    sections: [...document.querySelectorAll('#rows h3')].map(h => h.textContent),
+    text: document.body.textContent,
+    listCount: !!document.getElementById('list-count'),
+    buttons: [...document.querySelectorAll('#rows button.edit')].every(b => b.textContent === 'แก้ไข' && !b.querySelector('svg,img')),
+    filters: ['query', 'shift-filter', 'filter'].every(i => !!document.getElementById(i)),
+    metrics: [...document.querySelectorAll('#metrics .metric')].map(m => m.textContent),
+    hero: [...document.querySelectorAll('.hero-actions button')].map(b => b.textContent)
+  }
+})()`)
+check('date selectors sit below "รายชื่อทีม", left-aligned, above search', JSON.stringify(ui.subhead) === '["H2#roster"]' && JSON.stringify(ui.selects) === '["hand-day","hand-month","hand-year"]' && ui.belowHeading && ui.leftAligned && ui.aboveSearch, JSON.stringify({ subhead: ui.subhead, selects: ui.selects, belowHeading: ui.belowHeading, leftAligned: ui.leftAligned, aboveSearch: ui.aboveSearch }))
 check('removed: "ตำแหน่งมือตามตารางเวรวันที่" and the 63 คน counter', !ui.text.includes('ตำแหน่งมือตามตารางเวรวันที่') && !ui.listCount)
 check('section headings without counters', JSON.stringify(ui.sections) === '["ผู้ปฏิบัติงานในวันที่เลือก","ผู้ที่ไม่มีเวรในวันที่เลือก"]', ui.sections.join(' / '))
 check('search + both filters kept; edit buttons say "แก้ไข" (no icon)', ui.filters && ui.buttons)
