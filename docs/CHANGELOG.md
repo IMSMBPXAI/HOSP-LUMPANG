@@ -2,7 +2,25 @@
 
 รูปแบบ: ใหม่สุดอยู่บน ตามลำดับ Commit บนสาขา `Ai` (ไม่มีรายชื่อบุคลากรจริง)
 
-## 10 ธ.ค. 2569 (หลัง `44f669f`) — อัปเดตเอกสารสถานะและส่งต่อ
+## 10 ธ.ค. 2569 (หลัง `9c5c306`) — อัปเดตเอกสารให้ครอบคลุมงานล่าสุด และเพิ่มกฎปิดงาน
+
+- แก้เฉพาะไฟล์ `.md` (ไม่แตะโค้ด UI ข้อมูลบุคลากร หรือ Logic การจัดเวร) · **ยังไม่ Commit/Push** (รอเจ้าของโปรเจกต์สั่ง)
+- เพิ่มกฎถาวรใน `AGENTS.md` (ข้อ 10 + Definition of Done), `CLAUDE.md` (ข้อ 10) และ `docs/REQUIREMENTS.md` (R10.10): ทำงานเสร็จทุกครั้งต้องอัปเดตเอกสารที่เกี่ยวข้องก่อน Commit และ Push
+- แก้ข้อความที่ล้าสมัย: `main` ไม่ได้อยู่ที่ commit แรกแล้ว (ชี้ `9c5c306` เท่ากับ `Ai`) · ตำแหน่งตัวเลือกวันที่ในหน้าจัดการรายชื่อ · Tailwind "ยังไม่ Commit" ใน REQUIREMENTS
+- รันตรวจซ้ำบน `9c5c306`: `tsc`, `eslint`, `vite build` ผ่าน · e2e 5 ไฟล์ รวม 79/79 ผ่าน (รายละเอียดใน `docs/PROJECT_STATUS.md` ข้อ 2)
+
+## `9c5c306` — ย้ายตัวเลือกวันที่หน้าจัดการรายชื่อมาไว้ใต้หัวข้อรายชื่อทีม
+
+- แก้ `frontend/roster.html`: ตัวเลือก วัน/เดือน/ปี (`.hand-date`: `hand-day`, `hand-month`, `hand-year`) ย้ายออกจากแถวเดียวกับหัวข้อ "รายชื่อทีม" มาอยู่ใต้หัวข้อ ชิดซ้าย เหนือช่องค้นหา (`mt-3`, `justify-start`; `.filters` ปรับ `mt-[15px]` → `mt-2`) ไม่แตะ id ของ select และ Logic
+- แก้ `tests/e2e/roster-page.mjs`: ข้อทดสอบตำแหน่งเปลี่ยนจาก "อยู่ข้างหัวข้อ" เป็น "อยู่ใต้หัวข้อ ชิดซ้าย เหนือช่องค้นหา" (ตรวจด้วยพิกัดจริง ความเข้มไม่ลดลง)
+- Push ขึ้น `origin/Ai` และ `origin/main` แล้ว (`main` ถูก fast-forward จาก commit แรก `b16a91f`)
+- **ยังไม่ได้รัน `ui-snapshot`/`ui-compare` หลัง commit นี้**
+
+## `3256fe4` — อัปเดตเอกสารสถานะและส่งต่องานให้ตรงกับผลทดสอบล่าสุด
+
+- แก้ `AGENTS.md`, `docs/CHANGELOG.md`, `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md` ให้ตรงกับ `c3ddeff` และ `44f669f`
+
+## (รายการเดิม) 10 ธ.ค. 2569 (หลัง `44f669f`) — อัปเดตเอกสารสถานะและส่งต่อ
 
 - อัปเดต `AGENTS.md`, `docs/PROJECT_STATUS.md`, `docs/CHANGELOG.md`, `docs/HANDOFF.md` ให้ตรงกับสถานะ Git และผลทดสอบล่าสุดหลัง Commit `c3ddeff` และ `44f669f` พร้อม Push ขึ้น `origin/Ai`
 
@@ -22,7 +40,7 @@
 - ปรับ `tests/e2e/holiday-text.mjs` ให้ตรวจด้วยคลาส hook ที่ยังคงอยู่ (ความเข้มเท่าเดิม)
 - ผ่าน `tsc`, `eslint`, `vite build`, e2e ทั้ง 5 ไฟล์ (schedule-page 26, roster-page 36, calendar 8, holiday-text 4, schedule-search 5)
 - เพิ่มเอกสารส่งต่อ: `AGENTS.md`, `docs/HANDOFF.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `CHANGELOG.md`; เขียน `PROJECT_STATUS.md` ใหม่
-- **ยังไม่ Commit/Push; รอตัดสินใจลบ `@font-face`** (HANDOFF ข้อ 3.6)
+- (บันทึกตอนทำ) ขณะนั้นยังไม่ Commit; ต่อมา Commit เป็น `c3ddeff` แล้ว · รอตัดสินใจลบ `@font-face` (HANDOFF ข้อ 3.6)
 
 ## `0f33bf7` — อัปเดต PROJECT_STATUS หลัง Commit ปฏิทิน Typography เอกสาร และชุดทดสอบ
 

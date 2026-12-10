@@ -1,9 +1,14 @@
 # HANDOFF — ส่งต่องาน NurseFlow
 
-อัปเดต: 10 ธ.ค. 2569 (2026-12-10) หลังทำ **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวร (`44f669f`) เสร็จสมบูรณ์และตรวจผลจริงแล้ว** (พร้อม Push ขึ้น `origin/Ai`)
+อัปเดต: 10 ธ.ค. 2569 (2026-12-10) หลัง commit `9c5c306` (ย้ายตัวเลือกวันที่หน้าจัดการรายชื่อมาไว้ใต้หัวข้อ "รายชื่อทีม") ต่อจาก **Tailwind CSS Migration (`c3ddeff`) และงานยกเลิก Scrollbar ภายในกล่องเวร (`44f669f`)** — Push แล้วทั้ง `origin/Ai` และ `origin/main`
 เอกสารนี้เขียนจากการตรวจผลจริง: ชุดตรวจหน้าตา 61 สถานะ, การตรวจกล่องเวรบนเบราว์เซอร์จริง, e2e 5 ไฟล์, TypeScript, ESLint, Build และ JavaScript Error
 
 ## 0. สรุป 30 วินาที
+
+- **สถานะ Git (ตรวจ 10 ธ.ค. 2569):** `Ai`, `main`, `origin/Ai`, `origin/main` ชี้ `9c5c306` เหมือนกัน · `git status` สะอาดก่อนเริ่มแก้เอกสารรอบนี้ · **การแก้เอกสารรอบ 10 ธ.ค. (ไฟล์ `.md` เท่านั้น) ยังไม่ Commit/Push** — รันดู `git status` ก่อนเชื่อบรรทัดนี้
+- **`9c5c306`:** ตัวเลือก วัน/เดือน/ปีในหน้าจัดการรายชื่อ (`.hand-date`) ย้ายมาไว้ใต้หัวข้อ "รายชื่อทีม" ชิดซ้าย เหนือช่องค้นหา · ปรับข้อทดสอบใน `roster-page.mjs` ให้ตรวจตำแหน่งนี้ด้วยพิกัดจริง
+- **ผลตรวจรอบล่าสุดบน `9c5c306`:** `tsc`/`eslint`/`vite build` ผ่าน · e2e **79/79 ผ่าน** (schedule-page 26, roster-page 36, calendar 8, holiday-text 4, schedule-search 5) · ยังไม่ได้รัน `ui-snapshot`/`ui-compare` หลัง commit นี้
+- **กฎถาวรใหม่:** ทำงานเสร็จทุกครั้งต้องอัปเดตเอกสารที่เกี่ยวข้องก่อน Commit และ Push (AGENTS.md ข้อ 10, CLAUDE.md ข้อ 10, REQUIREMENTS R10.10)
 
 - **Tailwind CSS Migration (`c3ddeff`) และงานแก้ Scrollbar กล่องเวร (`44f669f`) เสร็จแล้ว** — ทั้งแอป React (ตารางเวร) และ `frontend/roster.html` (หน้าจัดการรายชื่อ)
 - **ชุดตรวจหน้าตา:**
@@ -31,7 +36,7 @@
 ## 2. สภาพแวดล้อม
 
 - Windows 11 · โปรเจกต์ `C:\costume\NurseFlow` · สาขา git `Ai` · Node v24.20.0 · Chrome ที่ `C:\Program Files\Google\Chrome\Application\chrome.exe` (ตั้ง `CHROME_PATH` ถ้าอยู่ที่อื่น)
-- Dev Server **5174** กำลังรัน (เป็นของโปรเจกต์หลัก) · Server **5173** เป็นสำเนาเก่า `C:\NurseFlow` **ห้ามแตะ ห้ามปิด** · ถ้า 5174 ไม่รัน: `cd frontend` แล้ว `npx vite --port 5174 --strictPort`
+- Dev Server **5174** เป็นของโปรเจกต์หลัก (ตอนเริ่มเซสชัน 10 ธ.ค. ไม่ได้รันอยู่ ต้องเปิดเองก่อนรันชุดทดสอบ; ตรวจด้วย `curl` ได้ HTTP 200 หลังเปิด) · Server **5173** เป็นสำเนาเก่า `C:\NurseFlow` **ห้ามแตะ ห้ามปิด** (ตอนตรวจครั้งนั้นไม่ตอบสนอง) · ถ้า 5174 ไม่รัน: `cd frontend` แล้ว `npx vite --port 5174 --strictPort`
 - `node_modules` ติดตั้งแล้วใน `frontend/` (รวม `tailwindcss` กับ `@tailwindcss/vite` ^4.3.5) · `npm audit` แจ้งช่องโหว่ระดับปานกลาง 4 รายการจากไลบรารี Excel เดิม (`write-excel-file`) ไม่เกี่ยวกับ Tailwind (อย่ารัน `npm audit fix --force`)
 - ข้อควรระวังเชลล์: Git Bash กลืนแบ็กสแลช/เครื่องหมายคำพูดใน `node -e` ที่ซับซ้อน → เขียนสคริปต์ลงไฟล์ · ไฟล์ในโปรเจกต์บางไฟล์เป็น CRLF (การแทนที่สตริงที่มี `\n` ล้มเหลวเงียบ ๆ → ใช้เครื่องมือแก้ไฟล์)
 
@@ -100,6 +105,12 @@
 | `node tests/e2e/roster-page.mjs` | ผ่าน 36 ข้อ, exit 0 |
 | `npx tsc -b` / `npx eslint .` / `vite build` | ผ่านทั้งหมด, exit 0 |
 
+### 3.5.1 งานหลัง Migration: `9c5c306` (10 ธ.ค. 2569)
+
+- ไฟล์ที่แก้: `frontend/roster.html` (ย้าย `.hand-date` ออกจาก `.subhead` มาเป็นแถวใต้หัวข้อ: `mt-3`, `justify-start`; `.filters` ปรับ `mt-[15px]` → `mt-2`) และ `tests/e2e/roster-page.mjs` (ข้อทดสอบ "date selectors sit below …" ตรวจ `belowHeading`, `leftAligned`, `aboveSearch` ด้วยพิกัด)
+- id ของ select (`hand-day`, `hand-month`, `hand-year`) และ Logic ไม่เปลี่ยน
+- ผลที่ตรวจแล้ว: `roster-page.mjs` ผ่าน 36/36 · ยังไม่ได้เทียบภาพ/สไตล์ด้วย `ui-compare` (ถ้ารัน จะเห็นความต่างที่ตั้งใจเฉพาะบริเวณหัวกรอบ "รายชื่อทีม" ในสถานะ `ros-*` / `app-roster-*`)
+
 ### 3.6 สิ่งที่ยังค้างเฉพาะ Migration
 
 1. **ลบ `@font-face` ใน `roster.html`** (~739 KB) — ต้องได้รับอนุญาตจากเจ้าของก่อน เพราะเป็นฟอนต์ฝังของต้นฉบับ แม้ปัจจุบันไม่มีกฎใช้
@@ -119,13 +130,13 @@
 
 ## 5. ชุดทดสอบ e2e (`tests/e2e/`)
 
-- ผลล่าสุด **หลัง** Migration (10 ธ.ค. 2569, Dev Server 5174, Chrome headless): ผ่านทั้งหมด exit 0 — `schedule-page` 26 ข้อ, `roster-page` 36, `calendar` 8, `holiday-text` 4, `schedule-search` 5
+- ผลล่าสุด **บน `9c5c306`** (10 ธ.ค. 2569, Dev Server 5174, Chrome headless): ผ่านทั้งหมด exit 0 รวม 79/79 — `schedule-page` 26 ข้อ, `roster-page` 36, `calendar` 8, `holiday-text` 4, `schedule-search` 5
 - ชุดทดสอบตรวจพฤติกรรม/ข้อมูล/aria/ข้อความ ไม่ได้ผูกกับชื่อคลาส Tailwind (ใช้ hook class เดิม) · ห้ามลดความเข้มของการตรวจเพื่อให้ผ่าน
 - วิธีรัน: เปิด Dev Server 5174 ก่อน แล้ว `node tests/e2e/<ไฟล์>.mjs` ทีละไฟล์ (อ่าน `tests/README.md`)
 
 ## 6. เรื่องที่รอเจ้าของโปรเจกต์ตัดสินใจ
 
-1. จะรวมสาขา `Ai` เข้า `main` เมื่อไร
+1. (ตัดสินใจแล้ว) `main` ถูก fast-forward ให้ตรง `Ai` ที่ `9c5c306` · เหลือรอสั่ง Commit/Push เอกสารรอบ 10 ธ.ค. 2569
 2. ลบ `@font-face` ที่ฝังใน `roster.html` (~739 KB ที่ไม่ได้ใช้) หรือไม่
 3. ไฟล์ Design Preview 2 ไฟล์ (`docs/NurseFlow_Roster_Design_Preview_V3.html`, `docs/NurseFlow_Calendar_Design_Preview.html`) ยังไม่มีในโฟลเดอร์ — หน้ารายชื่อและปฏิทินทำตามคำอธิบายเป็นข้อความ
 4. ฟอนต์: เครื่องนี้ไม่มี IBM Plex Sans Thai/Noto Sans Thai → แสดง Tahoma (น้ำหนัก 600 = 700) จะฝังฟอนต์ไทยเข้าแอปหรือไม่
@@ -139,4 +150,5 @@
 - ห้ามแก้ `src/lib/shift.ts`, `src/data/schedule.ts`, `src/data/nurses.ts`
 - ห้าม Commit/Push ถ้าไม่ได้สั่ง · ห้ามใส่ชื่อบุคลากรในเอกสาร/ชุดทดสอบ
 - ห้ามย้อนงานที่ยังไม่ Commit โดยไม่ถามก่อน
+- **ก่อน Commit/Push ทุกครั้งต้องอัปเดตเอกสารที่เกี่ยวข้องให้ตรงกับหลักฐานจริง** (กฎถาวร) แล้วจึงส่งงาน
 - รายงานผลตามจริง: Migration ถือว่าเสร็จเพราะชุดตรวจ 61 สถานะไม่พบความต่าง และ e2e ผ่านทั้งหมดแล้ว ห้ามอ้างว่าเสร็จโดยไม่ได้รันซ้ำเมื่อแก้โค้ด

@@ -36,11 +36,12 @@ C:\costume\NurseFlow
 
 ## 4. หน้า React (ตารางเวร)
 
-`App.tsx` ถือสถานะ (เดือน วันที่เลือก คำค้น เมนู) · `Calendar` ตารางต่อเนื่อง 7 คอลัมน์ + ป้ายเวร · `DayDetail` + `ShiftBox` รายละเอียดวัน · `RosterTable` ตารางรายบุคคล (เรียง ก–ฮ ด้วย `localeCompare('th') || index`) เลื่อนไปคอลัมน์วันที่เลือก · `Toolbar` ปุ่ม/เดือน/ปี/Excel · `exportExcel.ts` เขียน `.xlsx` ด้วย `write-excel-file` ตามลำดับเดิม
+`App.tsx` ถือสถานะ (เดือน วันที่เลือก คำค้น เมนู) · `Calendar` ตารางต่อเนื่อง 7 คอลัมน์ + ป้ายเวร · `DayDetail` + `ShiftBox` รายละเอียดวัน (`ShiftBox` ไม่มี Scrollbar ภายใน: `flex h-full flex-col` + `grow`) · `RosterTable` ตารางรายบุคคล (เรียง ก–ฮ ด้วย `localeCompare('th') || index`) เลื่อนไปคอลัมน์วันที่เลือก · `Toolbar` ปุ่ม/เดือน/ปี/Excel · `exportExcel.ts` เขียน `.xlsx` ด้วย `write-excel-file` ตามลำดับเดิม
 
 ## 5. `roster.html`
 
 HTML เดี่ยว (Tailwind utility + JS ในไฟล์) แสดงใน iframe ของ `App` — ลิงก์ `/src/index.css` และเหลือ `<style>` เฉพาะ `@font-face` ฝัง ~739 KB ที่ยังไม่มีกฎใช้ (รอเจ้าของยืนยันลบ); สคริปต์ 3 ก้อน: กฎคำนำหน้า, หลัก ~10 KB, นำเข้าไฟล์ ~13 KB — คงคลาส hook เดิม (`row`, `tag`, `name-line`, `duty-*`, `off-list`, `is-editing`) ไว้ให้ JS/e2e
+- โครงกรอบ "รายชื่อทีม" (หลัง `9c5c306`): `<h2 id="roster">` ใน `.subhead` → `.hand-date` (select `hand-day`/`hand-month`/`hand-year`) อยู่ใต้หัวข้อชิดซ้าย → `.filters` (ค้นหา + ตัวกรองเวร/ตำแหน่ง) → `#rows`
 - `assignmentOf(p)` → `{shift, hand, when: 'same'|'latest'|'next'|'new'}`; ผู้ปฏิบัติงานเมื่อ `when==='same'`; `displayAssignment` ซ่อน `new`
 - เรียงด้วย `Intl.Collator('th')`
 - โหมดอินพุต: ตั้ง `data-input="mouse|keyboard"` บน `<html>` (เมาส์ = ขอบเทา, Tab/ลูกศร = กรอบน้ำเงิน)

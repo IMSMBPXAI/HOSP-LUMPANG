@@ -14,7 +14,7 @@
 
 - R2.1 โปรเจกต์หลักคือ `C:\costume\NurseFlow` เท่านั้น (สาขา `Ai`, repo GitHub private) **ห้ามแก้/คัดลอกไป `C:\NurseFlow`** และห้ามปิด Server พอร์ต 5173 ของสำเนาเก่านั้น
 - R2.2 Dev Server พอร์ต **5174** (`npx vite --port 5174 --strictPort` ใน `frontend/`) ห้ามปิดระหว่างทำงาน
-- R2.3 Stack: React 19 + TypeScript 6 + Vite 8 + ESLint; ไลบรารี Excel `write-excel-file`; Tailwind CSS v4 (ทำเสร็จใน working tree, ยังไม่ Commit)
+- R2.3 Stack: React 19 + TypeScript 6 + Vite 8 + ESLint; ไลบรารี Excel `write-excel-file`; Tailwind CSS v4 (Commit แล้วใน `c3ddeff`)
 - R2.4 สื่อสารกับเจ้าของโปรเจกต์เป็นภาษาไทย คอมเมนต์ในโค้ดเป็นภาษาไทย
 - R2.5 ไฟล์ต้นฉบับ `docs/OR-Nursing-Roster-Split.html` เก็บเป็นอ้างอิง ห้ามเขียนทับ
 
@@ -82,7 +82,7 @@
 
 ## R10 กระบวนการและข้อห้าม
 
-- R10.1 Commit/Push เฉพาะเมื่อสั่ง (งานมักระบุ "ยังไม่ต้อง Commit หรือ Push") ปัจจุบัน `main` ยังอยู่ที่ commit แรก
+- R10.1 Commit/Push เฉพาะเมื่อสั่ง (งานมักระบุ "ยังไม่ต้อง Commit หรือ Push") ปัจจุบัน `main` และ `Ai` ชี้ `9c5c306` เหมือนกัน (ตรวจ 10 ธ.ค. 2569; `main` เคยอยู่ที่ commit แรก `b16a91f` และถูก fast-forward ตามการสั่งของเจ้าของโปรเจกต์)
 - R10.2 ทำเฉพาะขอบเขตที่สั่ง ห้ามเพิ่มฟีเจอร์เอง ห้ามเขียนหน้าเดิมทับด้วย Mockup
 - R10.3 ห้ามเปลี่ยนตารางเวร/ข้อมูลบุคลากร/กฎ/สูตร เว้นแต่สั่งโดยตรง
 - R10.4 ห้ามเขียนรายชื่อบุคลากร รหัสผ่าน API Key ลงเอกสาร/ความจำ/ชุดทดสอบ/repo สาธารณะ (รายชื่อในโค้ดเป็นชื่อต้น repo private) ผลทดสอบ (JSON ภาพ โปรไฟล์) เขียนลงโฟลเดอร์ชั่วคราว ห้ามนำเข้า repo
@@ -91,8 +91,9 @@
 - R10.7 **ก่อนรายงานว่าเสร็จ:** `npx tsc -b`, Lint, Build, ทดสอบเบราว์เซอร์ที่ 5174 (ชุดใน `tests/`) รายงานตามจริง แยกที่ทำเสร็จจริงจากแผน
 - R10.8 ใช้ skill `frontend-design`, `brainstorming`, `requesting-code-review`, `verification-before-completion` (และ `writing-plans`, `test-driven-development` ในงาน Migration) เมื่อมีติดตั้ง
 - R10.9 ไฟล์ตัวอย่างที่อ้างถึงไม่มีอยู่ → แจ้งเจ้าของโปรเจกต์ ไม่แต่งแทน
+- R10.10 **ปิดงานทุกครั้งต้องอัปเดตเอกสารก่อน Commit และ Push** (กฎถาวร): ทุกครั้งที่ทำงานเสร็จ ต้องอัปเดตเอกสารที่เกี่ยวข้อง (`PROJECT_STATUS`, `HANDOFF`, `CHANGELOG` และไฟล์ที่ได้รับผล) ให้ตรงกับหลักฐานจริงก่อน Commit/Push เพื่อให้ AI ตัวอื่นรับช่วงต่อได้ ห้ามเดา ห้ามบันทึกงานที่ยังไม่เสร็จว่าเสร็จแล้ว
 
-## R11 ข้อกำหนดของงาน Tailwind Migration (✔ ทำแล้ว ยังไม่ Commit)
+## R11 ข้อกำหนดของงาน Tailwind Migration (✔ ทำแล้วและ Commit แล้ว `c3ddeff`)
 
 - R11.1 เปลี่ยนการจัดสไตล์ทั้ง Frontend เป็น Tailwind v4 (ติดตั้งแพ็กเกจครั้งเดียว: `tailwindcss`, `@tailwindcss/vite`) ครอบคลุมทั้งสองหน้า ฟอร์ม หน้าต่างนำเข้า Sidebar Layout Responsive โฟกัส
 - R11.2 **หน้าตารางและการทำงานต้องเหมือนเดิมทุกประการ** ไม่ออกแบบใหม่ ไม่แก้ข้อมูล/Logic/Requirement/Backend/ฐานข้อมูล ไม่เริ่มโปรเจกต์ใหม่ ไม่ลบไฟล์สำคัญ ไม่ Commit/Push
